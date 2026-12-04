@@ -1,0 +1,47 @@
+{
+ "fs": 1000.0,
+ "filters": [
+  {
+   "M": 5,
+   "taps": 24,
+   "symmetry_maxdiff": 0.0,
+   "gd_theory_samples": 11.5,
+   "gd_theory_ms": 11.5,
+   "gd_band_min": 11.499999999999995,
+   "gd_band_max": 11.500000000000005,
+   "sine5_lag_ms": 11.492982678777267,
+   "step50_sample": 11,
+   "phase_loss_deg_fc2Hz": 8.28
+  },
+  {
+   "M": 10,
+   "taps": 62,
+   "symmetry_maxdiff": 0.0,
+   "gd_theory_samples": 30.5,
+   "gd_theory_ms": 30.5,
+   "gd_band_min": 30.499999999999982,
+   "gd_band_max": 30.50000000000002,
+   "sine5_lag_ms": 30.49001248842484,
+   "step50_sample": 31,
+   "phase_loss_deg_fc2Hz": 21.96
+  },
+  {
+   "M": 20,
+   "taps": 364,
+   "symmetry_maxdiff": 0.0,
+   "gd_theory_samples": 181.5,
+   "gd_theory_ms": 181.5,
+   "gd_band_min": 181.4999999999997,
+   "gd_band_max": 181.5000000000003,
+   "sine5_lag_ms": 181.50973963589763,
+   "step50_sample": 181,
+   "phase_loss_deg_fc2Hz": 130.68
+  }
+ ],
+ "budget": {
+  "fc_hz": 2.0,
+  "phase_budget_deg": 10.0,
+  "tau_max_ms": 13.888888888888888,
+  "N_max": 28
+ }
+}
