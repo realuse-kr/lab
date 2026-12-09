@@ -1,0 +1,27 @@
+{
+ "band_hz": 10.0,
+ "duration_s": 2000.0,
+ "seed": 3,
+ "sensors": {
+  "A": {
+   "fs_hz": 1000.0,
+   "sigma_ug": 559.0,
+   "variance_ug2": 312481.0,
+   "psd_ug2_per_hz": 625.0,
+   "density_ug_rtHz": 25.0,
+   "band_sigma_calc_ug": 79.1,
+   "band_sigma_sim_ug": 79.3,
+   "sample_sigma_sim_ug": 558.8
+  },
+  "B": {
+   "fs_hz": 100.0,
+   "sigma_ug": 250.0,
+   "variance_ug2": 62500.0,
+   "psd_ug2_per_hz": 1250.0,
+   "density_ug_rtHz": 35.36,
+   "band_sigma_calc_ug": 111.8,
+   "band_sigma_sim_ug": 112.6,
+   "sample_sigma_sim_ug": 250.2
+  }
+ }
+}
