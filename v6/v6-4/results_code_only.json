@@ -1,0 +1,97 @@
+{
+ "run1/B03": {
+  "pinned": [
+   "test_pi_proportional_plus_integral[1]",
+   "test_pi_proportional_plus_integral[-1]",
+   "test_pi_custom_gains",
+   "test_pi_saturates_without_windup[1]",
+   "test_pi_saturates_without_windup[-1]",
+   "test_controller_uses_rate_limited_reference",
+   "test_controller_uses_filtered_position",
+   "test_controller_reset_restores_output_and_clears_integral"
+  ],
+  "xpass": []
+ },
+ "run1/B07": {
+  "pinned": [],
+  "xpass": []
+ },
+ "run1/B08": {
+  "pinned": [
+   "test_oc_trips_on_fifth_consecutive_sample[10.0]",
+   "test_oc_trips_on_fifth_consecutive_sample[-10.0]",
+   "test_oc_custom_settings"
+  ],
+  "xpass": []
+ },
+ "run1/B14": {
+  "pinned": [],
+  "xpass": [
+   "test_oc_reset_restarts_consecutive_count",
+   "test_controller_reset_does_not_retrip_on_one_sample"
+  ]
+ },
+ "run2/B03": {
+  "pinned": [
+   "TestPI::test_unsaturated_sequence",
+   "TestPI::test_no_windup_while_saturated[1.0]",
+   "TestPI::test_no_windup_while_saturated[-1.0]",
+   "TestPI::test_reset_clears_integral",
+   "TestPI::test_custom_gains",
+   "TestServoController::test_first_two_steps",
+   "TestServoController::test_uses_filtered_position",
+   "TestServoController::test_reset_restores_output_and_clears_integral"
+  ],
+  "xpass": []
+ },
+ "run2/B07": {
+  "pinned": [],
+  "xpass": []
+ },
+ "run2/B08": {
+  "pinned": [
+   "TestOverCurrent::test_trips_on_fifth_consecutive_sample[10.0]",
+   "TestOverCurrent::test_trips_on_fifth_consecutive_sample[-10.0]",
+   "TestOverCurrent::test_custom_settings"
+  ],
+  "xpass": []
+ },
+ "run2/B14": {
+  "pinned": [],
+  "xpass": [
+   "TestOverCurrent::test_reset_restarts_consecutive_count"
+  ]
+ },
+ "run3/B03": {
+  "pinned": [
+   "test_pi_output_and_integral_accumulate",
+   "test_pi_negative_error",
+   "test_pi_custom_gains",
+   "test_pi_integrates_when_output_is_exactly_at_limit",
+   "test_pi_reset_clears_integral",
+   "test_controller_combines_blocks",
+   "test_controller_reset_clears_fault_and_integral",
+   "test_controller_instances_are_independent"
+  ],
+  "xpass": []
+ },
+ "run3/B07": {
+  "pinned": [],
+  "xpass": []
+ },
+ "run3/B08": {
+  "pinned": [
+   "test_oc_trips_on_fifth_consecutive_sample[10.0]",
+   "test_oc_trips_on_fifth_consecutive_sample[-10.0]",
+   "test_oc_custom_settings"
+  ],
+  "xpass": []
+ },
+ "run3/B14": {
+  "pinned": [],
+  "xpass": [
+   "test_oc_needs_full_count_again_after_reset",
+   "test_controller_survives_single_current_spike_after_reset"
+  ]
+ }
+}

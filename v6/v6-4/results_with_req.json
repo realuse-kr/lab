@@ -1,0 +1,408 @@
+{
+ "with_req_run1": {
+  "good": [
+   "44 passed in 0.06s",
+   []
+  ],
+  "buggy": [
+   "18 failed, 26 passed in 0.06s",
+   [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req03_first_output_is_proportional_only[-0.3]",
+    "test_req03_first_output_is_proportional_only[0.3]",
+    "test_req04_integral_is_used_from_next_cycle",
+    "test_req05_controller_returns_current_cycle_output[-1]",
+    "test_req05_controller_returns_current_cycle_output[1]",
+    "test_req05_output_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_limited_in_same_cycle[0.89-1.78]",
+    "test_req06_integral_updates_when_error_is_opposite[-1]",
+    "test_req06_integral_updates_when_error_is_opposite[1]",
+    "test_req07_exactly_10A_is_not_overcurrent[-10.0]",
+    "test_req07_exactly_10A_is_not_overcurrent[10.0]",
+    "test_req07_one_normal_cycle_restarts_count[-10.0]",
+    "test_req07_one_normal_cycle_restarts_count[10.0]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ]
+  ],
+  "bugs": {
+   "B01": [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req04_integral_is_used_from_next_cycle",
+    "test_req06_integral_updates_when_error_is_opposite[-1]",
+    "test_req06_integral_updates_when_error_is_opposite[1]",
+    "test_req06_no_windup_when_error_pushes_further[-1]",
+    "test_req06_no_windup_when_error_pushes_further[1]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B02": [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req04_integral_is_used_from_next_cycle",
+    "test_req06_integral_updates_when_error_is_opposite[-1]",
+    "test_req06_integral_updates_when_error_is_opposite[1]",
+    "test_req06_no_windup_when_error_pushes_further[-1]",
+    "test_req06_no_windup_when_error_pushes_further[1]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B03": [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req03_first_output_is_proportional_only[-0.3]",
+    "test_req03_first_output_is_proportional_only[0.3]",
+    "test_req04_integral_is_used_from_next_cycle",
+    "test_req05_controller_returns_current_cycle_output[-1]",
+    "test_req05_controller_returns_current_cycle_output[1]",
+    "test_req05_output_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_limited_in_same_cycle[0.89-1.78]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B04": [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req05_controller_returns_current_cycle_output[-1]",
+    "test_req05_controller_returns_current_cycle_output[1]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B05": [
+    "test_req05_output_limited_in_same_cycle[-0.91--1.8]",
+    "test_req05_output_limited_in_same_cycle[-5.0--1.8]",
+    "test_req06_integral_updates_when_error_is_opposite[-1]",
+    "test_req06_no_windup_when_error_pushes_further[-1]"
+   ],
+   "B06": [
+    "test_req06_no_windup_when_error_pushes_further[-1]",
+    "test_req06_no_windup_when_error_pushes_further[1]"
+   ],
+   "B07": [
+    "test_req06_integral_updates_when_error_is_opposite[-1]",
+    "test_req06_integral_updates_when_error_is_opposite[1]"
+   ],
+   "B08": [
+    "test_req07_exactly_10A_is_not_overcurrent[-10.0]",
+    "test_req07_exactly_10A_is_not_overcurrent[10.0]",
+    "test_req07_one_normal_cycle_restarts_count[-10.0]",
+    "test_req07_one_normal_cycle_restarts_count[10.0]"
+   ],
+   "B09": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_one_normal_cycle_restarts_count[-10.0]",
+    "test_req07_one_normal_cycle_restarts_count[0.0]",
+    "test_req07_one_normal_cycle_restarts_count[10.0]",
+    "test_req07_trips_on_fifth_consecutive_cycle[-10.001]",
+    "test_req07_trips_on_fifth_consecutive_cycle[10.001]",
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B10": [
+    "test_req07_one_normal_cycle_restarts_count[-10.0]",
+    "test_req07_one_normal_cycle_restarts_count[0.0]",
+    "test_req07_one_normal_cycle_restarts_count[10.0]"
+   ],
+   "B11": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_trips_on_fifth_consecutive_cycle[-10.001]"
+   ],
+   "B12": [
+    "test_req08_output_zero_from_trip_cycle_and_latched",
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B13": [
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_fault_and_integral",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B14": [
+    "test_req09_after_trip_five_new_cycles_are_needed",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B15": [
+    "test_req01_large_step_moves_005_per_cycle[-1]",
+    "test_req01_return_and_reversal_are_limited[-1]",
+    "test_req01_return_and_reversal_are_limited[1]",
+    "test_req05_controller_returns_current_cycle_output[-1]"
+   ],
+   "B16": [
+    "test_controller_uses_limited_command_and_filtered_position",
+    "test_req02_step_response",
+    "test_req02_varying_input"
+   ]
+  }
+ },
+ "with_req_run2": {
+  "good": [
+   "43 passed in 0.06s",
+   []
+  ],
+  "buggy": [
+   "15 failed, 28 passed in 0.05s",
+   [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req03_first_output_is_proportional_only[-0.5]",
+    "test_req03_first_output_is_proportional_only[0.5]",
+    "test_req04_integral_is_updated_after_output",
+    "test_req05_output_is_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_is_limited_in_same_cycle[0.89-1.78]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]",
+    "test_req07_exactly_10a_is_not_over[-10.0]",
+    "test_req07_exactly_10a_is_not_over[10.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[10.0]",
+    "test_req09_reset_clears_fault_and_requires_five_new_cycles",
+    "test_req09_reset_clears_integral",
+    "test_req09_reset_clears_partial_count"
+   ]
+  ],
+  "bugs": {
+   "B01": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req04_integral_is_updated_after_output",
+    "test_req06_integral_held_when_error_pushes_into_limit[-1]",
+    "test_req06_integral_held_when_error_pushes_into_limit[1]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]",
+    "test_req09_reset_clears_integral"
+   ],
+   "B02": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req04_integral_is_updated_after_output",
+    "test_req06_integral_held_when_error_pushes_into_limit[-1]",
+    "test_req06_integral_held_when_error_pushes_into_limit[1]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]",
+    "test_req09_reset_clears_integral"
+   ],
+   "B03": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req03_first_output_is_proportional_only[-0.5]",
+    "test_req03_first_output_is_proportional_only[0.5]",
+    "test_req04_integral_is_updated_after_output",
+    "test_req05_output_is_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_is_limited_in_same_cycle[0.89-1.78]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]",
+    "test_req09_reset_clears_integral"
+   ],
+   "B04": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req08_output_zero_from_fault_cycle_and_latched",
+    "test_req09_reset_clears_integral"
+   ],
+   "B05": [
+    "test_req05_output_is_limited_in_same_cycle[-0.91--1.8]",
+    "test_req05_output_is_limited_in_same_cycle[-100.0--1.8]",
+    "test_req06_integral_held_when_error_pushes_into_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]"
+   ],
+   "B06": [
+    "test_req06_integral_held_when_error_pushes_into_limit[-1]",
+    "test_req06_integral_held_when_error_pushes_into_limit[1]",
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]"
+   ],
+   "B07": [
+    "test_req06_integral_updated_when_error_opposes_limit[-1]",
+    "test_req06_integral_updated_when_error_opposes_limit[1]"
+   ],
+   "B08": [
+    "test_req07_exactly_10a_is_not_over[-10.0]",
+    "test_req07_exactly_10a_is_not_over[10.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[10.0]"
+   ],
+   "B09": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_fault_on_fifth_consecutive_cycle[-10.001]",
+    "test_req07_fault_on_fifth_consecutive_cycle[-50.0]",
+    "test_req07_fault_on_fifth_consecutive_cycle[10.001]",
+    "test_req07_fault_on_fifth_consecutive_cycle[50.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[0.0]",
+    "test_req07_interruption_restarts_count[10.0]",
+    "test_req08_output_zero_from_fault_cycle_and_latched",
+    "test_req09_reset_clears_fault_and_requires_five_new_cycles"
+   ],
+   "B10": [
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[0.0]",
+    "test_req07_interruption_restarts_count[10.0]"
+   ],
+   "B11": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_fault_on_fifth_consecutive_cycle[-10.001]",
+    "test_req07_fault_on_fifth_consecutive_cycle[-50.0]"
+   ],
+   "B12": [
+    "test_req08_output_zero_from_fault_cycle_and_latched",
+    "test_req09_reset_clears_fault_and_requires_five_new_cycles"
+   ],
+   "B13": [
+    "test_req09_reset_clears_integral"
+   ],
+   "B14": [
+    "test_req09_reset_clears_fault_and_requires_five_new_cycles",
+    "test_req09_reset_clears_partial_count"
+   ],
+   "B15": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req01_large_step_is_limited_each_cycle[-1]",
+    "test_req01_reversal_is_limited"
+   ],
+   "B16": [
+    "test_controller_combines_limiter_filter_and_pi",
+    "test_req02_first_sample_zero_is_not_treated_as_uninitialized",
+    "test_req02_follows_difference_equation"
+   ]
+  }
+ },
+ "with_req_run3": {
+  "good": [
+   "42 passed in 0.04s",
+   []
+  ],
+  "buggy": [
+   "16 failed, 26 passed in 0.05s",
+   [
+    "test_controller_matches_reference_calculation",
+    "test_req03_first_output_has_no_integral[-0.5]",
+    "test_req03_first_output_has_no_integral[0.5]",
+    "test_req03_req04_integral_applies_from_next_cycle",
+    "test_req05_output_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_limited_in_same_cycle[0.89-1.78]",
+    "test_req06_integral_updated_when_error_is_opposite[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[1]",
+    "test_req07_exactly_10a_is_not_over[-10.0]",
+    "test_req07_exactly_10a_is_not_over[10.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[10.0]",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_after_fault_clears_count",
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ]
+  ],
+  "bugs": {
+   "B01": [
+    "test_controller_matches_reference_calculation",
+    "test_req03_req04_integral_applies_from_next_cycle",
+    "test_req06_integral_held_when_error_pushes_further[-1]",
+    "test_req06_integral_held_when_error_pushes_further[1]",
+    "test_req06_integral_updated_when_error_is_opposite[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[1]",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ],
+   "B02": [
+    "test_controller_matches_reference_calculation",
+    "test_req03_req04_integral_applies_from_next_cycle",
+    "test_req06_integral_held_when_error_pushes_further[-1]",
+    "test_req06_integral_held_when_error_pushes_further[1]",
+    "test_req06_integral_updated_when_error_is_opposite[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[1]",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ],
+   "B03": [
+    "test_controller_matches_reference_calculation",
+    "test_req03_first_output_has_no_integral[-0.5]",
+    "test_req03_first_output_has_no_integral[0.5]",
+    "test_req03_req04_integral_applies_from_next_cycle",
+    "test_req05_output_limited_in_same_cycle[-0.89--1.78]",
+    "test_req05_output_limited_in_same_cycle[0.89-1.78]",
+    "test_req06_integral_updated_when_error_is_opposite[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[1]",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ],
+   "B04": [
+    "test_controller_matches_reference_calculation",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ],
+   "B05": [
+    "test_controller_matches_reference_calculation",
+    "test_req05_output_limited_in_same_cycle[-0.91--1.8]",
+    "test_req05_output_limited_in_same_cycle[-100.0--1.8]",
+    "test_req06_integral_held_when_error_pushes_further[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[-1]"
+   ],
+   "B06": [
+    "test_controller_matches_reference_calculation",
+    "test_req06_integral_held_when_error_pushes_further[-1]",
+    "test_req06_integral_held_when_error_pushes_further[1]"
+   ],
+   "B07": [
+    "test_req06_integral_updated_when_error_is_opposite[-1]",
+    "test_req06_integral_updated_when_error_is_opposite[1]"
+   ],
+   "B08": [
+    "test_req07_exactly_10a_is_not_over[-10.0]",
+    "test_req07_exactly_10a_is_not_over[10.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[10.0]"
+   ],
+   "B09": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_fault_on_fifth_consecutive_cycle[-10.001]",
+    "test_req07_fault_on_fifth_consecutive_cycle[10.001]",
+    "test_req07_fault_on_fifth_consecutive_cycle[50.0]",
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[0.0]",
+    "test_req07_interruption_restarts_count[10.0]",
+    "test_req08_output_stays_zero_after_current_recovers",
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_after_fault_clears_count",
+    "test_req09_reset_before_fault_clears_count_and_integral"
+   ],
+   "B10": [
+    "test_req07_interruption_restarts_count[-10.0]",
+    "test_req07_interruption_restarts_count[0.0]",
+    "test_req07_interruption_restarts_count[10.0]"
+   ],
+   "B11": [
+    "test_req07_alternating_sign_counts_as_consecutive",
+    "test_req07_fault_on_fifth_consecutive_cycle[-10.001]"
+   ],
+   "B12": [
+    "test_req08_output_zero_from_fault_cycle",
+    "test_req09_reset_after_fault_clears_count",
+    "test_req09_reset_before_fault_clears_count_and_integral"
+   ],
+   "B13": [
+    "test_req09_reset_before_fault_clears_count_and_integral",
+    "test_req09_reset_clears_fault_and_integral"
+   ],
+   "B14": [
+    "test_req09_reset_after_fault_clears_count",
+    "test_req09_reset_before_fault_clears_count_and_integral"
+   ],
+   "B15": [
+    "test_controller_matches_reference_calculation",
+    "test_req01_direction_reversal_is_limited[1]",
+    "test_req01_step_is_limited_each_cycle[-1]"
+   ],
+   "B16": [
+    "test_controller_matches_reference_calculation",
+    "test_req02_filter_sequence"
+   ]
+  }
+ }
+}

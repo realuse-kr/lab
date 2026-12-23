@@ -1,0 +1,18 @@
+[
+{"id":"B01","kind":"부호","req":"REQ-04","desc":"적분을 오차의 반대 부호로 더함","old":"self.integral += self.ki * TS * error","new":"self.integral -= self.ki * TS * error"},
+{"id":"B02","kind":"단위","req":"REQ-04","desc":"적분에 쓰는 제어 주기를 10 ms가 아니라 1 ms로 계산","old":"self.integral += self.ki * TS * error","new":"self.integral += self.ki * 0.001 * error"},
+{"id":"B03","kind":"적분 순서","req":"REQ-04","desc":"적분을 먼저 갱신하고 같은 주기 출력에 더함","old":"        raw = self.kp * error + self.integral\n        out = max(-self.limit, min(self.limit, raw))","new":"        raw = self.kp * error + self.integral + self.ki * TS * error\n        out = max(-self.limit, min(self.limit, raw))"},
+{"id":"B04","kind":"한 주기 지연","req":"REQ-05","desc":"계산한 출력을 다음 주기에 돌려줌","old":"        if self.oc.update(current):\n            return 0.0\n        return out","new":"        prev, self.prev = getattr(self, 'prev', 0.0), out\n        if self.oc.update(current):\n            return 0.0\n        return prev"},
+{"id":"B05","kind":"한쪽 방향","req":"REQ-05","desc":"아래쪽 제한이 없음","old":"out = max(-self.limit, min(self.limit, raw))","new":"out = min(self.limit, raw)"},
+{"id":"B06","kind":"적분 정지","req":"REQ-06","desc":"제한에 걸려도 적분을 계속 갱신","old":"if raw == out or (raw - out) * error < 0:","new":"if True:"},
+{"id":"B07","kind":"적분 정지","req":"REQ-06","desc":"제한에 걸리면 오차가 반대 방향이어도 적분을 멈춤","old":"if raw == out or (raw - out) * error < 0:","new":"if raw == out:"},
+{"id":"B08","kind":"경계값","req":"REQ-07","desc":"정확히 10 A도 초과로 셈","old":"abs(current) > self.threshold","new":"abs(current) >= self.threshold"},
+{"id":"B09","kind":"경계값","req":"REQ-07","desc":"여섯 번째 주기에 판정","old":"self.count >= self.limit_count","new":"self.count > self.limit_count"},
+{"id":"B10","kind":"연속 조건","req":"REQ-07","desc":"10 A 이하인 주기가 있어도 횟수를 0으로 되돌리지 않음","old":"        else:\n            self.count = 0\n        if self.count >=","new":"        if self.count >="},
+{"id":"B11","kind":"부호","req":"REQ-07","desc":"음의 전류를 초과로 보지 않음","old":"abs(current) > self.threshold","new":"current > self.threshold"},
+{"id":"B12","kind":"한 주기 지연","req":"REQ-08","desc":"판정한 다음 주기부터 출력을 0으로 함","old":"        if self.oc.update(current):\n            return 0.0","new":"        was = self.oc.fault\n        self.oc.update(current)\n        if was:\n            return 0.0"},
+{"id":"B13","kind":"초기화","req":"REQ-09","desc":"해제 때 적분값을 되돌리지 않음","old":"        self.oc.reset()\n        self.pi.reset()","new":"        self.oc.reset()"},
+{"id":"B14","kind":"초기화","req":"REQ-09","desc":"해제 때 연속 횟수를 되돌리지 않음","old":"    def reset(self):\n        self.count = 0\n        self.fault = False","new":"    def reset(self):\n        self.fault = False"},
+{"id":"B15","kind":"한쪽 방향","req":"REQ-01","desc":"내려가는 명령의 변화를 제한하지 않음","old":"        elif delta < -self.max_step:\n            delta = -self.max_step\n","new":""},
+{"id":"B16","kind":"계수","req":"REQ-02","desc":"a를 Ts / tau로 계산","old":"TS / (tau + TS)","new":"TS / tau"}
+]

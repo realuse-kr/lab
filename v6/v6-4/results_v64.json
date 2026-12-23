@@ -1,0 +1,175 @@
+{
+ "with_req": {
+  "1": {
+   "good": "44 passed",
+   "buggy4": "18 failed, 26 passed",
+   "detected": 16,
+   "failed_tests_per_bug": {
+    "B01": 10,
+    "B02": 10,
+    "B03": 12,
+    "B04": 7,
+    "B05": 4,
+    "B06": 2,
+    "B07": 2,
+    "B08": 4,
+    "B09": 9,
+    "B10": 3,
+    "B11": 2,
+    "B12": 3,
+    "B13": 3,
+    "B14": 2,
+    "B15": 4,
+    "B16": 3
+   },
+   "own_req_test_failed": {
+    "B01": true,
+    "B02": true,
+    "B03": true,
+    "B04": true,
+    "B05": true,
+    "B06": true,
+    "B07": true,
+    "B08": true,
+    "B09": true,
+    "B10": true,
+    "B11": true,
+    "B12": true,
+    "B13": true,
+    "B14": true,
+    "B15": true,
+    "B16": true
+   }
+  },
+  "2": {
+   "good": "43 passed",
+   "buggy4": "15 failed, 28 passed",
+   "detected": 16,
+   "failed_tests_per_bug": {
+    "B01": 7,
+    "B02": 7,
+    "B03": 9,
+    "B04": 3,
+    "B05": 4,
+    "B06": 4,
+    "B07": 2,
+    "B08": 4,
+    "B09": 10,
+    "B10": 3,
+    "B11": 3,
+    "B12": 2,
+    "B13": 1,
+    "B14": 2,
+    "B15": 3,
+    "B16": 3
+   },
+   "own_req_test_failed": {
+    "B01": true,
+    "B02": true,
+    "B03": true,
+    "B04": false,
+    "B05": true,
+    "B06": true,
+    "B07": true,
+    "B08": true,
+    "B09": true,
+    "B10": true,
+    "B11": true,
+    "B12": true,
+    "B13": true,
+    "B14": true,
+    "B15": true,
+    "B16": true
+   }
+  },
+  "3": {
+   "good": "42 passed",
+   "buggy4": "16 failed, 26 passed",
+   "detected": 16,
+   "failed_tests_per_bug": {
+    "B01": 9,
+    "B02": 9,
+    "B03": 11,
+    "B04": 4,
+    "B05": 5,
+    "B06": 3,
+    "B07": 2,
+    "B08": 4,
+    "B09": 11,
+    "B10": 3,
+    "B11": 2,
+    "B12": 3,
+    "B13": 2,
+    "B14": 2,
+    "B15": 3,
+    "B16": 2
+   },
+   "own_req_test_failed": {
+    "B01": true,
+    "B02": true,
+    "B03": true,
+    "B04": false,
+    "B05": true,
+    "B06": true,
+    "B07": true,
+    "B08": true,
+    "B09": true,
+    "B10": true,
+    "B11": true,
+    "B12": true,
+    "B13": true,
+    "B14": true,
+    "B15": true,
+    "B16": true
+   }
+  }
+ },
+ "code_only": {
+  "1": {
+   "buggy4": "39 passed, 4 xfailed",
+   "good": "13 failed, 28 passed, 2 xfailed",
+   "good_failed_not_xfail": 11,
+   "good_failed_xfail": 2,
+   "xfail": [
+    "test_controller_nan_position_does_not_drive_full_output",
+    "test_controller_reset_after_fault_restarts_softly",
+    "test_controller_reset_does_not_retrip_on_one_sample",
+    "test_oc_reset_restarts_consecutive_count"
+   ]
+  },
+  "2": {
+   "buggy4": "41 passed, 2 xfailed",
+   "good": "12 failed, 30 passed, 1 xfailed",
+   "good_failed_not_xfail": 11,
+   "good_failed_xfail": 1,
+   "xfail": [
+    "TestOverCurrent::test_reset_restarts_consecutive_count",
+    "TestServoController::test_restart_after_fault_is_rate_limited"
+   ]
+  },
+  "3": {
+   "buggy4": "38 passed, 2 xfailed",
+   "good": "12 failed, 27 passed, 1 xfailed",
+   "good_failed_not_xfail": 11,
+   "good_failed_xfail": 1,
+   "xfail": [
+    "test_controller_survives_single_current_spike_after_reset",
+    "test_oc_needs_full_count_again_after_reset"
+   ]
+  }
+ },
+ "b07_random_good": {
+  "cycles": 1000000,
+  "different_outputs": 0,
+  "max_abs_integral": 1.2681
+ },
+ "b07_random_buggy4": {
+  "cycles": 1000000,
+  "different_outputs": 0,
+  "max_abs_integral": 1.2316
+ },
+ "first_output_e0.1": {
+  "good": 0.2,
+  "buggy4": 0.22
+ }
+}
