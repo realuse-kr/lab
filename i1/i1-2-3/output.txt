@@ -1,0 +1,29 @@
+$ python3 multisine_i123.py
+주파수 0.0394~2.3622 Hz, 간격 0.0394 Hz, 60개
+위상 0        : 파고율 10.95, RMS 0.091, 사인파 하나의 진폭 0.0167
+무작위(seed 0): 파고율  3.08, RMS 0.325, 사인파 하나의 진폭 0.0593
+Schroeder 위상: 파고율  1.74, RMS 0.575, 사인파 하나의 진폭 0.1049
+
+$ python3 run_i123.py
+[1] 위상별 비교: 사인파 60개, 절댓값의 최댓값 1
+zero {'raw_max': 60.0, 'crest': 10.9545, 'rms_at_max1': 0.0913, 'line_amplitude': 0.0167}
+schroeder {'raw_max': 9.5294, 'crest': 1.7398, 'rms_at_max1': 0.5748, 'line_amplitude': 0.1049}
+random {'seeds': [0, 999], 'min': 2.3549, 'min_seed': 562, 'median': 3.0444, 'max': 4.68, 'seed0': 3.0814, 'median_rms_at_max1': 0.3285, 'median_line_amplitude': 0.06, 'min_rms_at_max1': 0.4246, 'min_line_amplitude': 0.0775}
+Schroeder / 위상 0 진폭의 비 6.296
+[2] Schroeder 위상의 파형: 한 주기를 넷으로 나눈 구간마다 0을 지나는 횟수로 본 주파수 [Hz]
+[0.39 0.87 1.5  2.05] 구간별 절댓값의 최댓값 [1.   0.92 0.92 0.96]
+[3] 한 주기에 정수 번 들어가지 않는 주파수
+integer {'cycles': 20.0, 'freq_Hz': 0.7874, 'amp_line20': 1.0, 'lines_over_1pct': 1, 'power_outside_line20_pct': 0.0}
+non_integer {'cycles': 20.2127, 'freq_Hz': 0.7958, 'amp_line20': 0.9296, 'lines_over_1pct': 37, 'power_outside_line20_pct': 13.9025}
+[4] PRBS와 스펙트럼 비교: 둘 다 절댓값의 최댓값 1
+multisine {'crest': 1.7398296445172972, 'rms': 0.5747689166874971, 'amp_band': [0.10493796700751577, 0.10493796700751737], 'power_above_pct': 5.90834595036919e-27, 'band_mean_square': 0.330359307590119}
+prbs {'crest': 1.0, 'rms': 1.0, 'amp_band': [0.12238154468238176, 0.1781516031675561], 'power_above_pct': 23.864018522836222, 'band_mean_square': 0.7612978146476376, 'amp_5Hz': 0.0, 'amp_10_40': [0.15203174817356357, 0.17646957896983756], 'max_line': 1}
+multisine_rms1_line_amplitude 0.18257418583505536
+[5] 넣을 주파수를 바꾼 멀티사인: Schroeder 위상, 절댓값의 최댓값 1
+1-30 30개, 0.039~1.181 Hz, 파고율 1.718 (위상 0: 7.746), 사인파 하나의 진폭 0.1503
+1-60 60개, 0.039~2.362 Hz, 파고율 1.740 (위상 0: 10.954), 사인파 하나의 진폭 0.1049
+1-120 120개, 0.039~4.724 Hz, 파고율 1.666 (위상 0: 15.492), 사인파 하나의 진폭 0.0775
+10-40 31개, 0.394~1.575 Hz, 파고율 1.881 (위상 0: 7.874), 사인파 하나의 진폭 0.1350
+odd 1-59 30개, 0.039~2.323 Hz, 파고율 1.682 (위상 0: 7.746), 사인파 하나의 진폭 0.1535
+간격이 고르지 않은 5개 {'h': [5, 10, 20, 40, 60], 'crest_phase0': 3.1623, 'crest_schroeder': 2.523, 'crest_random_min': 1.9287, 'random_better_than_schroeder': 535}
+
