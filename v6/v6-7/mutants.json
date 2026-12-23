@@ -1,0 +1,14 @@
+[
+{"id":"M01","kind":"계산식","where":"proc mode 0","what":"오프셋 식의 분모 c를 c+1로 바꿈","old":"o = (s2 - g * s1) / c\n","new":"o = (s2 - g * s1) / (c + 1)\n"},
+{"id":"M02","kind":"계산식","where":"proc mode 1","what":"게인을 갱신하는 식의 부호를 바꿈","old":"x0 = x0 + k0 * e\n","new":"x0 = x0 - k0 * e\n"},
+{"id":"M03","kind":"계산식","where":"proc mode 2","what":"환산할 때 오프셋을 빼지 않음","old":"t = (b[i] - o) / g\n","new":"t = b[i] / g\n"},
+{"id":"M04","kind":"계산식","where":"stat","what":"표준편차 식의 n-1을 n으로 바꿈","old":"math.sqrt(M / (n - 1))","new":"math.sqrt(M / n)"},
+{"id":"M05","kind":"특별한 처리","where":"proc mode 0","what":"범위 밖 전압을 입력 목록에 -999로 써넣지 않음","old":"                b[i] = -999\n","new":""},
+{"id":"M06","kind":"특별한 처리","where":"proc mode 0","what":"lastgain을 갱신하지 않음","old":"        lastgain = g\n","new":""},
+{"id":"M07","kind":"특별한 처리","where":"proc mode 1","what":"결측 -999를 건너뛰지 않음","old":"            if b[i] == -999:\n                continue\n            h = a[i]\n","new":"            h = a[i]\n"},
+{"id":"M08","kind":"특별한 처리","where":"proc mode 1","what":"개수를 전체 길이 대신 결측을 뺀 수로 돌려줌","old":"return [x0, x1, len(a)]","new":"return [x0, x1, len([k for k in range(len(a)) if b[k] != -999])]"},
+{"id":"M09","kind":"특별한 처리","where":"proc mode 2","what":"음수 압력을 0으로 바꾸지 않음","old":"                if t < 0:\n                    t = 0.0\n","new":""},
+{"id":"M10","kind":"특별한 처리","where":"proc mode 3","what":"이동 평균의 기본 창 길이 5를 3으로 바꿈","old":"            w = 5\n","new":"            w = 3\n"},
+{"id":"M11","kind":"특별한 처리","where":"addrec","what":"100개 제한을 뺌","old":"    if len(store) > 100:\n        store.pop(0)\n","new":""},
+{"id":"M12","kind":"특별한 처리","where":"report","what":"결과 문장을 DATA에 남기지 않음","old":"    addrec(\"report\", txt)\n","new":""}
+]
