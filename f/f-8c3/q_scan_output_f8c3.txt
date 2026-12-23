@@ -1,0 +1,11 @@
+sqrt(q) 0.1 mV  offset RMS 9.226 mV
+sqrt(q) 0.2 mV  offset RMS 5.179 mV
+sqrt(q) 0.3 mV  offset RMS 3.851 mV
+sqrt(q) 0.4 mV  offset RMS 3.346 mV
+sqrt(q) 0.5 mV  offset RMS 3.169 mV
+sqrt(q) 0.6 mV  offset RMS 3.143 mV
+sqrt(q) 0.7 mV  offset RMS 3.192 mV
+sqrt(q) 0.8 mV  offset RMS 3.278 mV
+sqrt(q) 1.0 mV  offset RMS 3.498 mV
+sqrt(q) 1.2 mV  offset RMS 3.738 mV
+sqrt(q) 1.5 mV  offset RMS 4.095 mV
