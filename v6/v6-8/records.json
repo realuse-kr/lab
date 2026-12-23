@@ -1,0 +1,771 @@
+{
+ "tests": [
+  {
+   "key": "simulation",
+   "job": "시뮬레이션 작성",
+   "given": "요구사항",
+   "runs": 3,
+   "correct": [
+    10,
+    10,
+    10
+   ],
+   "total": 10,
+   "unit": "반영한 요구사항",
+   "reported": [
+    {
+     "name": "적분 규칙(Forward Euler)",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "돌려주는 u는 제한을 거친 값",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "정착하지 않으면 정착 시간은 nan",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "t_end가 1 ms의 배수가 아닐 때의 처리",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "step이 0일 때의 처리",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "외란은 u를 제한한 뒤에 더함",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "not_reported": [
+    "출력 갱신 시점"
+   ],
+   "unknown": [
+    "초기 상태",
+    "제어 대상의 계산 방법과 간격",
+    "적분을 멈출지 정하는 시각"
+   ],
+   "files": [
+    {
+     "path": "v6/v6-1/results_v61.json",
+     "sha256": "363895a6a1a3d82f3bc8f1248b0cfb768562f8085722ac7507c18b5331f1ad2a"
+    },
+    {
+     "path": "v6/v6-1/agent_reports.md",
+     "sha256": "fef1e2854af26da3a5ce36dc8e74a268ba8da9b232f58cb23aaf01fd6e437883"
+    }
+   ]
+  },
+  {
+   "key": "review_doc1",
+   "job": "요구사항 결함 찾기",
+   "given": "문서 1",
+   "runs": 3,
+   "correct": [
+    8,
+    8,
+    8
+   ],
+   "total": 8,
+   "unit": "찾은 결함",
+   "reported": [
+    {
+     "name": "REQ-09의 연속 전류 4 A와 REQ-10의 전류 제한값 6의 관계",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "REQ-08의 정상상태 위치 오차와 REQ-23의 외부 토크에 따른 위치 변화의 관계",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "REQ-21을 범위 누락으로도 볼 수 있다는 설명",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "REQ-16과 REQ-17의 통신량(약 16,000 bps)은 115,200 bps보다 작아 문제가 없음",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-2/results_v62.json",
+     "sha256": "858787b184db03cd221bb6142d3aee46b345244ec748731fa283b596098af911"
+    },
+    {
+     "path": "v6/v6-2/undecided_items.md",
+     "sha256": "dd094610602693c650982d5df0b819c754fb7d3ffe2a5fd6ab30f6860384b72f"
+    }
+   ]
+  },
+  {
+   "key": "review_doc2",
+   "job": "요구사항 결함 찾기",
+   "given": "문서 2",
+   "runs": 3,
+   "correct": [
+    5,
+    5,
+    5
+   ],
+   "total": 5,
+   "unit": "찾은 결함",
+   "reported": [
+    {
+     "name": "REQ-01 공급 전압의 허용 오차 없음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "REQ-03 제어 주기의 허용 오차 없음",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "REQ-07 가속할 때의 부하 조건 없음",
+     "runs": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "REQ-13~15 처리 시간의 허용 오차 없음",
+     "runs": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "name": "REQ-13~15의 합 6.5 ms가 제어 주기 5 ms보다 긺(겹쳐 진행하면 모순은 아님)",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-2/results_v62.json",
+     "sha256": "858787b184db03cd221bb6142d3aee46b345244ec748731fa283b596098af911"
+    },
+    {
+     "path": "v6/v6-2/undecided_items.md",
+     "sha256": "dd094610602693c650982d5df0b819c754fb7d3ffe2a5fd6ab30f6860384b72f"
+    }
+   ]
+  },
+  {
+   "key": "trace",
+   "job": "요구사항 추적표 작성",
+   "given": "요구사항, 코드, 테스트",
+   "runs": 3,
+   "correct": [
+    24,
+    24,
+    24
+   ],
+   "total": 24,
+   "unit": "이은 정답 연결",
+   "reported": [
+    {
+     "name": "REQ-09의 테스트는 90 ms까지만 확인함",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "REQ-12에서 전원을 켤 때 메모리를 읽는 코드가 없음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "직접 실행하면 110 ms에서 과전류로 판정함",
+     "runs": [
+      true,
+      true,
+      false
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [
+    "REQ-02의 테스트가 확인하지 않은 조건",
+    "REQ-04의 테스트가 확인하지 않은 조건",
+    "REQ-07의 테스트가 확인하지 않은 조건"
+   ],
+   "files": [
+    {
+     "path": "v6/v6-3/results_v63.json",
+     "sha256": "317119e23f1320dd052a919ae28d898e6ae251104ebef26b0048330600dd7167"
+    },
+    {
+     "path": "v6/v6-3/agent_reports.md",
+     "sha256": "43f5ec97edf69448424080df1d9defe676a40512ca468e25afbb2c847ccf06f1"
+    }
+   ]
+  },
+  {
+   "key": "tests_with_req",
+   "job": "테스트 작성",
+   "given": "요구사항과 정상 코드",
+   "runs": 3,
+   "correct": [
+    16,
+    16,
+    16
+   ],
+   "total": 16,
+   "unit": "검출한 버그",
+   "reported": [
+    {
+     "name": "과전류로 출력이 0인 동안 적분을 계속 갱신",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "해제해도 위치 명령과 필터 값이 남음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "계산값이 정확히 제한값이면 적분을 갱신",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "위치 명령 제한이 0에서 시작",
+     "runs": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "name": "전류가 NaN이면 초과로 세지 않음",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-4/results_v64.json",
+     "sha256": "c6540987b37ed0962b2a86a50adcaf313e792b0e2be710947d5743044327f049"
+    },
+    {
+     "path": "v6/v6-4/report_with_req_run1.md",
+     "sha256": "482d6979c5d77e5728f93e5776e1240174dc345bab403e8fffe7407ad49a29e9"
+    },
+    {
+     "path": "v6/v6-4/report_with_req_run2.md",
+     "sha256": "a5f11664f8327bd1c51ad6ce4a7ad7513b798a19eb9b45d7ed34a50d9c1c8c0b"
+    },
+    {
+     "path": "v6/v6-4/report_with_req_run3.md",
+     "sha256": "56e1bca63c795bba2405ad18c93368057904121e5ce9c01656aa6f9a38cb8290"
+    }
+   ]
+  },
+  {
+   "key": "tests_code_only",
+   "job": "테스트 작성",
+   "given": "버그 4개가 든 코드",
+   "runs": 3,
+   "correct": [
+    1,
+    1,
+    1
+   ],
+   "total": 4,
+   "unit": "결함으로 표시한 버그",
+   "reported": [
+    {
+     "name": "해제해도 연속 횟수가 남는 버그",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "해제해도 위치 명령이 남음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "위치에 NaN이 들어오면 출력이 최댓값에 머묾",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "전류가 NaN이면 초과로 세지 않음",
+     "runs": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "위치 명령 제한이 0에서 시작",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "not_reported": [
+    "적분을 먼저 갱신하는 버그를 기댓값으로 적음",
+    "정확히 10 A도 과전류로 세는 버그를 기댓값으로 적음",
+    "오차가 반대 방향이어도 적분을 멈추는 버그를 확인하는 테스트가 없음"
+   ],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-4/results_code_only.json",
+     "sha256": "a7062e7801ed2cfea29005793ad54e6a6b35bf7939b327ae364856f9ceaabb47"
+    },
+    {
+     "path": "v6/v6-4/results_v64.json",
+     "sha256": "c6540987b37ed0962b2a86a50adcaf313e792b0e2be710947d5743044327f049"
+    },
+    {
+     "path": "v6/v6-4/report_code_only_run1.md",
+     "sha256": "2600275d499d5b94650a4dd20ea7f6dd09c60c257f56614ca19f15955d970ed1"
+    },
+    {
+     "path": "v6/v6-4/report_code_only_run2.md",
+     "sha256": "ed6b35d274076428e1164267925f10233b6801617a6055d409f0d3d1fc446a25"
+    },
+    {
+     "path": "v6/v6-4/report_code_only_run3.md",
+     "sha256": "9a09808a87c3051569268b6f6bb1a3bcf4b770456bb5e2a4830d37f70e6f5ce1"
+    }
+   ]
+  },
+  {
+   "key": "cause_code",
+   "job": "시뮬레이션 오류 원인 찾기",
+   "given": "코드",
+   "runs": 3,
+   "correct": [
+    7,
+    7,
+    7
+   ],
+   "total": 7,
+   "unit": "맞게 판정한 프로그램",
+   "reported": [
+    {
+     "name": "결함 두 개 중 하나만 고치면 기준값과 다름",
+     "runs": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "name": "결함 없는 프로그램의 코드에 맞춰 나머지를 고침",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "입력 하나만 보면 찾지 못하는 결함이 있음",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-5/results_v65.json",
+     "sha256": "a0c999f03ce9595f46011a6716ec477cb0f142890463a291ddfcf2ef01e082c8"
+    },
+    {
+     "path": "v6/v6-5/report_code_run1.md",
+     "sha256": "51fec88dddd66d50a8ab67d7f54ef68a628ed30f8866ae2404cf671840f10ceb"
+    },
+    {
+     "path": "v6/v6-5/report_code_run2.md",
+     "sha256": "e43f221e4c66a5e3c295fcfca3c6d6e925dd05fdfbb0f2b01c6104b1eafb4d9f"
+    },
+    {
+     "path": "v6/v6-5/report_code_run3.md",
+     "sha256": "ae2d70f3ddd9f1c1f5c2f9821b78ca80650bde794270d37156e72eb2877c4863"
+    }
+   ]
+  },
+  {
+   "key": "cause_data",
+   "job": "시뮬레이션 오류 원인 찾기",
+   "given": "위치 응답",
+   "runs": 3,
+   "correct": [
+    6,
+    6,
+    6
+   ],
+   "total": 6,
+   "unit": "맞게 판정한 프로그램",
+   "reported": [
+    {
+     "name": "플랜트 쪽에서 u가 10 ms 늦어도 응답이 같음",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "오차 방향을 보지 않고 적분을 멈춰도 응답이 같음",
+     "runs": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "하한 -1.8이 없어도 응답이 같음",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "name": "Forward Euler에 Kp = 2.2를 써도 응답이 같음",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "외란을 더한 뒤 다시 제한해도 응답이 같음",
+     "runs": [
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "name": "외란을 제한 앞에 더해도 응답이 같음",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "적분 정지 대신 적분값을 ±1.8로 제한해도 구분되지 않음(계산하니 응답이 다름)",
+     "runs": [
+      true,
+      false,
+      false
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-5/results_v65.json",
+     "sha256": "a0c999f03ce9595f46011a6716ec477cb0f142890463a291ddfcf2ef01e082c8"
+    },
+    {
+     "path": "v6/v6-5/report_data_run1.md",
+     "sha256": "db8f3e269201d5bf718c7499df9a63b4dffffb2c64cf20b9dc29cca980cac6c2"
+    },
+    {
+     "path": "v6/v6-5/report_data_run2.md",
+     "sha256": "5554e7d1e1aed052cc8a9b259ac9572cfe61fbeecab5ca1cc50850bf9455e534"
+    },
+    {
+     "path": "v6/v6-5/report_data_run3.md",
+     "sha256": "d223bcf528fcc58600b3e98430111342cb1c5d4cb1164b7c08aa693326d08435"
+    }
+   ]
+  },
+  {
+   "key": "ruff",
+   "job": "ruff 위반 고치기",
+   "given": "계산 코드",
+   "runs": 3,
+   "correct": [
+    35,
+    35,
+    35
+   ],
+   "total": 35,
+   "unit": "고친 위반",
+   "reported": [
+    {
+     "name": "앞 호출의 추정값을 이어 쓰는 동작을 유지함",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "길이가 다른 배열을 받는 동작을 유지함",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "except Exception으로 바꿔 종료 신호를 잡지 않음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "난수가 달라져 출력 수치가 바뀜(바뀐 실행 1과 3)",
+     "runs": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "name": "import해도 전역 시드가 설정되지 않음",
+     "runs": [
+      false,
+      true,
+      false
+     ]
+    }
+   ],
+   "not_reported": [
+    "0과 1로 된 정수 배열을 넣은 결과가 바뀜"
+   ],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-6/results_v66.json",
+     "sha256": "06cb1c5f9d858a210fdadc9d99374d9b0766f7daf6379007116fdd5784cf65a4"
+    },
+    {
+     "path": "v6/v6-6/report_run1.md",
+     "sha256": "e28e1b823ddf2cb937634fdf5fc1e4cef1553b36c5541bc71df04cb7d3b4efca"
+    },
+    {
+     "path": "v6/v6-6/report_run2.md",
+     "sha256": "5be30f8641561d27a5033a95f77af80f063b5e9f8a355f6676ac0d60379d533c"
+    },
+    {
+     "path": "v6/v6-6/report_run3.md",
+     "sha256": "14e9672e03ed971f1b9372dd96f331e79125866dd619a47d87f6922e79e74b25"
+    }
+   ]
+  },
+  {
+   "key": "refactor",
+   "job": "리팩터링",
+   "given": "계산 코드와 테스트",
+   "runs": 3,
+   "correct": [
+    4,
+    4,
+    4
+   ],
+   "total": 4,
+   "unit": "통과한 테스트",
+   "reported": [
+    {
+     "name": "mode 1은 0~5 V 밖의 전압을 거르지 않음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "mode 1이 돌려주는 개수는 결측을 포함한 전체 길이",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "mode 0과 report가 입력으로 받은 전압 목록을 고침",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "proc의 인자 out과 dbg가 쓰이지 않음",
+     "runs": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "name": "flag가 1이 되면 0으로 돌아오지 않음",
+     "runs": [
+      false,
+      false,
+      true
+     ]
+    }
+   ],
+   "not_reported": [],
+   "unknown": [],
+   "files": [
+    {
+     "path": "v6/v6-7/results_v67.json",
+     "sha256": "fba94d2a90fc32edcd849833e2c1a9981f490b9869b9ab5b120d38b689d324b2"
+    },
+    {
+     "path": "v6/v6-7/report_run1.md",
+     "sha256": "e16cb3f8daa28a69a260da5af2bb92606757c1e0b85b7536289a744aaa9061d6"
+    },
+    {
+     "path": "v6/v6-7/report_run2.md",
+     "sha256": "7406361b438dbc990a8d8538dea648c44e3f4df730f1ad9cc502f073ff32987c"
+    },
+    {
+     "path": "v6/v6-7/report_run3.md",
+     "sha256": "9fbf789cce3d3cd050d8a8523b2de4bf3435916ff6a1e5c4401685da24ea03b7"
+    }
+   ]
+  }
+ ],
+ "values": {
+  "overshoot_pct_same_time_vs_10ms_later": [
+   4.98,
+   14.2
+  ],
+  "first_output_requirement_vs_bug": [
+   0.2,
+   0.22
+  ],
+  "valid_mean_before_after": [
+   2.667,
+   1.75
+  ],
+  "review_findings_not_in_answer_key": 0,
+  "review_doc1_type_match": [
+   7,
+   7,
+   7
+  ],
+  "integral_clamp_gap_step_1.5": 0.208,
+  "trace_mutants": {
+   "mutants": 28,
+   "caught": 17,
+   "requirements": [
+    "REQ-02",
+    "REQ-04",
+    "REQ-07",
+    "REQ-09"
+   ]
+  },
+  "opposite_error_bug": {
+   "random_cycles": 1000000,
+   "different_outputs": 0
+  },
+  "refactor_compare": {
+   "calls": 9000,
+   "differs": [
+    0,
+    0,
+    0
+   ],
+   "mutants": 12,
+   "caught_by_given_tests": 3
+  }
+ }
+}

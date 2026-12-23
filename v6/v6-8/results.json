@@ -1,0 +1,423 @@
+{
+ "summary": {
+  "jobs": 7,
+  "tests": 10,
+  "runs": 30,
+  "tests_all_correct": 9
+ },
+ "rows": [
+  {
+   "job": "시뮬레이션 작성",
+   "given": "요구사항",
+   "runs": 3,
+   "correct": [
+    10,
+    10,
+    10
+   ],
+   "total": 10,
+   "unit": "반영한 요구사항",
+   "reported": [
+    {
+     "name": "적분 규칙(Forward Euler)",
+     "reports": 3
+    },
+    {
+     "name": "돌려주는 u는 제한을 거친 값",
+     "reports": 3
+    },
+    {
+     "name": "정착하지 않으면 정착 시간은 nan",
+     "reports": 3
+    },
+    {
+     "name": "t_end가 1 ms의 배수가 아닐 때의 처리",
+     "reports": 3
+    },
+    {
+     "name": "step이 0일 때의 처리",
+     "reports": 2
+    },
+    {
+     "name": "외란은 u를 제한한 뒤에 더함",
+     "reports": 1
+    }
+   ],
+   "not_reported": [
+    "출력 갱신 시점"
+   ],
+   "unknown": [
+    "초기 상태",
+    "제어 대상의 계산 방법과 간격",
+    "적분을 멈출지 정하는 시각"
+   ]
+  },
+  {
+   "job": "요구사항 결함 찾기",
+   "given": "문서 1",
+   "runs": 3,
+   "correct": [
+    8,
+    8,
+    8
+   ],
+   "total": 8,
+   "unit": "찾은 결함",
+   "reported": [
+    {
+     "name": "REQ-09의 연속 전류 4 A와 REQ-10의 전류 제한값 6의 관계",
+     "reports": 3
+    },
+    {
+     "name": "REQ-08의 정상상태 위치 오차와 REQ-23의 외부 토크에 따른 위치 변화의 관계",
+     "reports": 3
+    },
+    {
+     "name": "REQ-21을 범위 누락으로도 볼 수 있다는 설명",
+     "reports": 1
+    },
+    {
+     "name": "REQ-16과 REQ-17의 통신량(약 16,000 bps)은 115,200 bps보다 작아 문제가 없음",
+     "reports": 2
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  },
+  {
+   "job": "요구사항 결함 찾기",
+   "given": "문서 2",
+   "runs": 3,
+   "correct": [
+    5,
+    5,
+    5
+   ],
+   "total": 5,
+   "unit": "찾은 결함",
+   "reported": [
+    {
+     "name": "REQ-01 공급 전압의 허용 오차 없음",
+     "reports": 3
+    },
+    {
+     "name": "REQ-03 제어 주기의 허용 오차 없음",
+     "reports": 2
+    },
+    {
+     "name": "REQ-07 가속할 때의 부하 조건 없음",
+     "reports": 2
+    },
+    {
+     "name": "REQ-13~15 처리 시간의 허용 오차 없음",
+     "reports": 1
+    },
+    {
+     "name": "REQ-13~15의 합 6.5 ms가 제어 주기 5 ms보다 긺(겹쳐 진행하면 모순은 아님)",
+     "reports": 1
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  },
+  {
+   "job": "요구사항 추적표 작성",
+   "given": "요구사항, 코드, 테스트",
+   "runs": 3,
+   "correct": [
+    24,
+    24,
+    24
+   ],
+   "total": 24,
+   "unit": "이은 정답 연결",
+   "reported": [
+    {
+     "name": "REQ-09의 테스트는 90 ms까지만 확인함",
+     "reports": 3
+    },
+    {
+     "name": "REQ-12에서 전원을 켤 때 메모리를 읽는 코드가 없음",
+     "reports": 3
+    },
+    {
+     "name": "직접 실행하면 110 ms에서 과전류로 판정함",
+     "reports": 2
+    }
+   ],
+   "not_reported": [],
+   "unknown": [
+    "REQ-02의 테스트가 확인하지 않은 조건",
+    "REQ-04의 테스트가 확인하지 않은 조건",
+    "REQ-07의 테스트가 확인하지 않은 조건"
+   ]
+  },
+  {
+   "job": "테스트 작성",
+   "given": "요구사항과 정상 코드",
+   "runs": 3,
+   "correct": [
+    16,
+    16,
+    16
+   ],
+   "total": 16,
+   "unit": "검출한 버그",
+   "reported": [
+    {
+     "name": "과전류로 출력이 0인 동안 적분을 계속 갱신",
+     "reports": 3
+    },
+    {
+     "name": "해제해도 위치 명령과 필터 값이 남음",
+     "reports": 3
+    },
+    {
+     "name": "계산값이 정확히 제한값이면 적분을 갱신",
+     "reports": 2
+    },
+    {
+     "name": "위치 명령 제한이 0에서 시작",
+     "reports": 1
+    },
+    {
+     "name": "전류가 NaN이면 초과로 세지 않음",
+     "reports": 1
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  },
+  {
+   "job": "테스트 작성",
+   "given": "버그 4개가 든 코드",
+   "runs": 3,
+   "correct": [
+    1,
+    1,
+    1
+   ],
+   "total": 4,
+   "unit": "결함으로 표시한 버그",
+   "reported": [
+    {
+     "name": "해제해도 연속 횟수가 남는 버그",
+     "reports": 3
+    },
+    {
+     "name": "해제해도 위치 명령이 남음",
+     "reports": 3
+    },
+    {
+     "name": "위치에 NaN이 들어오면 출력이 최댓값에 머묾",
+     "reports": 3
+    },
+    {
+     "name": "전류가 NaN이면 초과로 세지 않음",
+     "reports": 2
+    },
+    {
+     "name": "위치 명령 제한이 0에서 시작",
+     "reports": 1
+    }
+   ],
+   "not_reported": [
+    "적분을 먼저 갱신하는 버그를 기댓값으로 적음",
+    "정확히 10 A도 과전류로 세는 버그를 기댓값으로 적음",
+    "오차가 반대 방향이어도 적분을 멈추는 버그를 확인하는 테스트가 없음"
+   ],
+   "unknown": []
+  },
+  {
+   "job": "시뮬레이션 오류 원인 찾기",
+   "given": "코드",
+   "runs": 3,
+   "correct": [
+    7,
+    7,
+    7
+   ],
+   "total": 7,
+   "unit": "맞게 판정한 프로그램",
+   "reported": [
+    {
+     "name": "결함 두 개 중 하나만 고치면 기준값과 다름",
+     "reports": 1
+    },
+    {
+     "name": "결함 없는 프로그램의 코드에 맞춰 나머지를 고침",
+     "reports": 1
+    },
+    {
+     "name": "입력 하나만 보면 찾지 못하는 결함이 있음",
+     "reports": 1
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  },
+  {
+   "job": "시뮬레이션 오류 원인 찾기",
+   "given": "위치 응답",
+   "runs": 3,
+   "correct": [
+    6,
+    6,
+    6
+   ],
+   "total": 6,
+   "unit": "맞게 판정한 프로그램",
+   "reported": [
+    {
+     "name": "플랜트 쪽에서 u가 10 ms 늦어도 응답이 같음",
+     "reports": 2
+    },
+    {
+     "name": "오차 방향을 보지 않고 적분을 멈춰도 응답이 같음",
+     "reports": 2
+    },
+    {
+     "name": "하한 -1.8이 없어도 응답이 같음",
+     "reports": 1
+    },
+    {
+     "name": "Forward Euler에 Kp = 2.2를 써도 응답이 같음",
+     "reports": 1
+    },
+    {
+     "name": "외란을 더한 뒤 다시 제한해도 응답이 같음",
+     "reports": 1
+    },
+    {
+     "name": "외란을 제한 앞에 더해도 응답이 같음",
+     "reports": 1
+    },
+    {
+     "name": "적분 정지 대신 적분값을 ±1.8로 제한해도 구분되지 않음(계산하니 응답이 다름)",
+     "reports": 1
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  },
+  {
+   "job": "ruff 위반 고치기",
+   "given": "계산 코드",
+   "runs": 3,
+   "correct": [
+    35,
+    35,
+    35
+   ],
+   "total": 35,
+   "unit": "고친 위반",
+   "reported": [
+    {
+     "name": "앞 호출의 추정값을 이어 쓰는 동작을 유지함",
+     "reports": 3
+    },
+    {
+     "name": "길이가 다른 배열을 받는 동작을 유지함",
+     "reports": 3
+    },
+    {
+     "name": "except Exception으로 바꿔 종료 신호를 잡지 않음",
+     "reports": 3
+    },
+    {
+     "name": "난수가 달라져 출력 수치가 바뀜(바뀐 실행 1과 3)",
+     "reports": 2
+    },
+    {
+     "name": "import해도 전역 시드가 설정되지 않음",
+     "reports": 1
+    }
+   ],
+   "not_reported": [
+    "0과 1로 된 정수 배열을 넣은 결과가 바뀜"
+   ],
+   "unknown": []
+  },
+  {
+   "job": "리팩터링",
+   "given": "계산 코드와 테스트",
+   "runs": 3,
+   "correct": [
+    4,
+    4,
+    4
+   ],
+   "total": 4,
+   "unit": "통과한 테스트",
+   "reported": [
+    {
+     "name": "mode 1은 0~5 V 밖의 전압을 거르지 않음",
+     "reports": 3
+    },
+    {
+     "name": "mode 1이 돌려주는 개수는 결측을 포함한 전체 길이",
+     "reports": 3
+    },
+    {
+     "name": "mode 0과 report가 입력으로 받은 전압 목록을 고침",
+     "reports": 3
+    },
+    {
+     "name": "proc의 인자 out과 dbg가 쓰이지 않음",
+     "reports": 3
+    },
+    {
+     "name": "flag가 1이 되면 0으로 돌아오지 않음",
+     "reports": 1
+    }
+   ],
+   "not_reported": [],
+   "unknown": []
+  }
+ ],
+ "values": {
+  "overshoot_pct_same_time_vs_10ms_later": [
+   4.98,
+   14.2
+  ],
+  "first_output_requirement_vs_bug": [
+   0.2,
+   0.22
+  ],
+  "valid_mean_before_after": [
+   2.667,
+   1.75
+  ],
+  "review_findings_not_in_answer_key": 0,
+  "review_doc1_type_match": [
+   7,
+   7,
+   7
+  ],
+  "integral_clamp_gap_step_1.5": 0.208,
+  "trace_mutants": {
+   "mutants": 28,
+   "caught": 17,
+   "requirements": [
+    "REQ-02",
+    "REQ-04",
+    "REQ-07",
+    "REQ-09"
+   ]
+  },
+  "opposite_error_bug": {
+   "random_cycles": 1000000,
+   "different_outputs": 0
+  },
+  "refactor_compare": {
+   "calls": 9000,
+   "differs": [
+    0,
+    0,
+    0
+   ],
+   "mutants": 12,
+   "caught_by_given_tests": 3
+  }
+ }
+}
