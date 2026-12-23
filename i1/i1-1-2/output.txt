@@ -1,0 +1,21 @@
+$ python3 make_i1_data.py
+a = [ 1.       -1.762378  0.818731]  b = [0.       0.029117 0.027236]
+잡음 v의 표준편차 = 0.1229, 잡음 없는 출력의 표준편차 = 0.7384
+
+$ python3 split_i112.py
+시간 순서: 훈련 오차 0.0819, 검증 오차 0.1044
+무작위 분할(200번): 훈련 오차 평균 0.0798, 검증 오차 평균 0.1041, 최소 0.0908, 최대 0.1208
+측정값 순서 섞기(200번): 훈련 오차 평균 0.6695, 검증 오차 평균 0.8614, 최소 0.7399, 최대 1.0201
+
+$ python3 run_i112.py
+order 20
+coefficients 40
+rows_each 170
+chronological {'train_rms': 0.0819, 'valid_rms': 0.1044, 'ratio': 1.2753, 'train_std': 0.6901, 'valid_std': 0.818, 'train_fit': 88.1355, 'valid_fit': 87.2347, 'valid_fit_if_train_std': 84.8696}
+valid_rms_from_200 0.1065
+valid_rms_from_220 0.1083
+shuffle_times {'seeds': '0~199', 'train_mean': 0.0798, 'valid_mean': 0.1041, 'valid_min': 0.0908, 'valid_max': 0.1208, 'valid_std': 0.005, 'valid_below_chronological': 104, 'valid_above_own_train': 200}
+shuffle_samples {'seeds': '0~199', 'train_mean': 0.6695, 'valid_mean': 0.8614, 'valid_min': 0.7399, 'valid_max': 1.0201, 'valid_std': 0.047, 'valid_below_chronological': 0, 'valid_above_own_train': 200}
+reused_valid_outputs {'chronological': 0, 'shuffle_times_mean': 168.33, 'shuffle_times_min': 162, 'shuffle_times_max': 170}
+y_std_all 0.7573
+exercise_swapped {'train_rms': 0.0779, 'valid_rms': 0.104}
