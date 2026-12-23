@@ -1,0 +1,36 @@
+
+import numpy as np
+
+GAIN = 0.040
+OFFSET = 0.500
+
+np.random.seed(7)
+
+
+def make_pressure(n):
+    return np.random.randint(0, 21, n) * 5.0
+
+
+def make_noise(n, sigma=0.020):
+    return sigma * np.random.randn(n)
+
+
+def measure(p, drift=0.0):
+    l = len(p)
+    make_noise(10)
+    k = np.arange(1, l + 1)
+    return GAIN * p + OFFSET + drift * k + make_noise(l)
+
+
+def valid_mean(x, valid):
+    return float(np.mean(x[valid]))
+
+
+def dropout_rate(valid):
+    return float(np.sum(not valid)) / len(valid)
+
+
+def describe(name: str | None, values: list[float]) -> str:
+    if name is None:
+        name = "unnamed"
+    return "%s: n=%d mean=%.4f" % (name, len(values), sum(values) / len(values))

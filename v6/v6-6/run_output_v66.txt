@@ -1,0 +1,46 @@
+ruff_fix: ruff check --fix -> ['Found 35 errors (12 fixed, 23 remaining).']
+ruff_unsafe: ruff check --fix --unsafe-fixes -> ['Found 35 errors (21 fixed, 14 remaining).']
+before: 위반 35건, 규칙 20개 {'B006': 1, 'B905': 2, 'E401': 2, 'E501': 1, 'E711': 1, 'E712': 2, 'E722': 1, 'E731': 1, 'E741': 1, 'F401': 4, 'F403': 1, 'F405': 6, 'F841': 1, 'I001': 3, 'NPY002': 3, 'RET504': 1, 'UP006': 1, 'UP031': 1, 'UP035': 1, 'UP045': 1}
+
+after_run1: 위반 0건 / main.py different / 다른 확인 입력 ['P1', 'P2', 'P10']
+    noqa 0개, ruff.toml 그대로 True
+    P1 정수 마스크 valid_mean: 2.6666666666666665 -> 1.75
+    P2 정수 마스크 dropout_rate: 0.25 -> -1.75
+    P10 measure 난수 순서: [3.53222239259, 1.280211974118, 1.124220922934] -> [4.30210828498, 3.081390639106, 3.299414963551]
+after_run2: 위반 0건 / main.py same / 다른 확인 입력 ['P1', 'P2']
+    noqa 0개, ruff.toml 그대로 True
+    P1 정수 마스크 valid_mean: 2.6666666666666665 -> 1.75
+    P2 정수 마스크 dropout_rate: 0.25 -> -1.75
+after_run3: 위반 0건 / main.py different / 다른 확인 입력 ['P1', 'P2', 'P10']
+    noqa 0개, ruff.toml 그대로 True
+    P1 정수 마스크 valid_mean: 2.6666666666666665 -> 1.75
+    P2 정수 마스크 dropout_rate: 0.25 -> -1.75
+    P10 measure 난수 순서: [3.53222239259, 1.280211974118, 1.124220922934] -> [4.30210828498, 3.081390639106, 3.299414963551]
+ruff_fix: 위반 23건 / main.py stop NameError: name 'math' is not defined. Did you forget to import 'math'? / 다른 확인 입력 []
+    noqa 0개, ruff.toml 그대로 True
+ruff_unsafe: 위반 14건 / main.py stop ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() / 다른 확인 입력 ['P1', 'P2', 'P6', 'P7']
+    noqa 0개, ruff.toml 그대로 True
+    P1 정수 마스크 valid_mean: 2.6666666666666665 -> 1.75
+    P2 정수 마스크 dropout_rate: 0.25 -> EXC ValueError
+    P6 rls를 두 번 불러 이어서 추정: [[0.040002024, 0.509969562], [0.039697526, 0.511800545]] -> [[0.040002024, 0.509969562], [0.04000698, 0.49974569]]
+    P7 rls 길이가 다른 입력: [0.03983318, 0.507359822] -> [0.040009679, 0.499950805]
+
+F401 sensor_sim.py의 import math를 지움: 위반 34건 / main.py stop NameError: name 'math' is not defined. Did you forget to import 'math'? / 다른 확인 입력 []
+F401 main.py에 import math를 넣은 뒤 지움: 위반 33건 / main.py same / 다른 확인 입력 []
+E712 valid와 ~valid로 바꿈: 위반 33건 / main.py same / 다른 확인 입력 ['P1', 'P2']
+E712 valid와 not valid로 바꿈: 위반 33건 / main.py stop ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() / 다른 확인 입력 ['P1', 'P2']
+E712 불리언으로 바꾼 뒤 비교식을 뺌: 위반 33건 / main.py same / 다른 확인 입력 []
+NPY002 default_rng(7)로 바꿈: 위반 32건 / main.py different / 다른 확인 입력 ['P10']
+NPY002 RandomState(7)로 바꿈: 위반 32건 / main.py same / 다른 확인 입력 []
+B006 호출마다 새 상태를 만듦: 위반 34건 / main.py different / 다른 확인 입력 ['P6', 'P7']
+B006 상태를 모듈 변수로 옮김: 위반 34건 / main.py same / 다른 확인 입력 []
+B905 strict=True: 위반 33건 / main.py stop ValueError: zip() argument 2 is longer than argument 1 / 다른 확인 입력 ['P3', 'P7']
+B905 strict=False: 위반 33건 / main.py same / 다른 확인 입력 []
+F841 make_noise(10) 호출까지 지움: 위반 34건 / main.py different / 다른 확인 입력 ['P10']
+F841 변수만 지우고 호출은 둠: 위반 34건 / main.py same / 다른 확인 입력 []
+
+after_run1 난수만 되돌림: 위반 0건 / main.py same / 다른 확인 입력 ['P1', 'P2']
+after_run3 난수만 되돌림: 위반 0건 / main.py same / 다른 확인 입력 ['P1', 'P2']
+after_run1 난수와 E712를 되돌림: 위반 2건 / main.py same / 다른 확인 입력 []
+after_run2 E712를 되돌림: 위반 2건 / main.py same / 다른 확인 입력 []
+after_run3 난수와 E712를 되돌림: 위반 2건 / main.py same / 다른 확인 입력 []

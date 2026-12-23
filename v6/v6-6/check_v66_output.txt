@@ -1,0 +1,6 @@
+before: 위반 35건
+after_run1: 위반 0건, main.py 출력 다름, 확인 입력 10개 중 다름 3개 ['P1', 'P2', 'P10']
+after_run2: 위반 0건, main.py 출력 같음, 확인 입력 10개 중 다름 2개 ['P1', 'P2']
+after_run3: 위반 0건, main.py 출력 다름, 확인 입력 10개 중 다름 3개 ['P1', 'P2', 'P10']
+ruff_fix: 위반 23건, main.py 출력 멈춤 NameError, 확인 입력 10개 중 다름 0개 []
+ruff_unsafe: 위반 14건, main.py 출력 멈춤 ValueError, 확인 입력 10개 중 다름 4개 ['P1', 'P2', 'P6', 'P7']

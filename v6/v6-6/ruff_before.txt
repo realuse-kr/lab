@@ -1,0 +1,37 @@
+estimator.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+estimator.py:2:8: F401 [*] `sys` imported but unused
+estimator.py:11:30: B006 Do not use mutable data structures for argument defaults
+estimator.py:17:19: B905 `zip()` without an explicit `strict=` parameter
+estimator.py:29:17: B905 `zip()` without an explicit `strict=` parameter
+estimator.py:37:5: E722 Do not use bare `except`
+estimator.py:41:1: E731 Do not assign a `lambda` expression, use a `def`
+main.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+main.py:2:1: F403 `from sensor_sim import *` used; unable to detect undefined names
+main.py:4:1: E401 [*] Multiple imports on one line
+main.py:4:14: F401 [*] `sys` imported but unused
+main.py:8:9: F405 `make_pressure` may be undefined, or defined from star imports
+main.py:9:9: F405 `measure` may be undefined, or defined from star imports
+main.py:19:23: F405 `valid_mean` may be undefined, or defined from star imports
+main.py:19:56: F405 `dropout_rate` may be undefined, or defined from star imports
+main.py:20:20: F405 `math` may be undefined, or defined from star imports
+main.py:23:17: F405 `describe` may be undefined, or defined from star imports
+main.py:25:12: RET504 Unnecessary assignment to `result` before `return` statement
+main.py:30:101: E501 Line too long (122 > 100)
+sensor_sim.py:1:1: E401 [*] Multiple imports on one line
+sensor_sim.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+sensor_sim.py:1:21: F401 [*] `os` imported but unused
+sensor_sim.py:2:8: F401 [*] `math` imported but unused
+sensor_sim.py:3:1: UP035 `typing.List` is deprecated, use `list` instead
+sensor_sim.py:8:1: NPY002 Replace legacy `np.random.seed` call with `np.random.Generator`
+sensor_sim.py:12:12: NPY002 Replace legacy `np.random.randint` call with `np.random.Generator`
+sensor_sim.py:16:20: NPY002 Replace legacy `np.random.randn` call with `np.random.Generator`
+sensor_sim.py:20:5: E741 Ambiguous variable name: `l`
+sensor_sim.py:21:5: F841 Local variable `warmup` is assigned to but never used
+sensor_sim.py:27:28: E712 Avoid equality comparisons to `True`; use `valid:` for truth checks
+sensor_sim.py:31:25: E712 Avoid equality comparisons to `False`; use `not valid:` for false checks
+sensor_sim.py:34:20: UP045 [*] Use `X | None` for type annotations
+sensor_sim.py:34:43: UP006 [*] Use `list` instead of `List` for type annotation
+sensor_sim.py:35:16: E711 Comparison to `None` should be `cond is None`
+sensor_sim.py:37:12: UP031 Use format specifiers instead of percent format
+Found 35 errors.
+[*] 11 fixable with the `--fix` option (9 hidden fixes can be enabled with the `--unsafe-fixes` option).
