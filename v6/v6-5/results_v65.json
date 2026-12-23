@@ -1,0 +1,521 @@
+{
+ "base_matches_expected": true,
+ "fixed": {
+  "run1/p3": {
+   "case": "case1",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run1/p1": {
+   "case": "case2",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run1/p6": {
+   "case": "case3",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run1/p2": {
+   "case": "case4",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run1/p5": {
+   "case": "case5",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run1/p4": {
+   "case": "case6",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": true
+  },
+  "run1/p7": {
+   "case": "case7",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p3": {
+   "case": "case1",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p1": {
+   "case": "case2",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p6": {
+   "case": "case3",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p2": {
+   "case": "case4",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p5": {
+   "case": "case5",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run2/p4": {
+   "case": "case6",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": true
+  },
+  "run2/p7": {
+   "case": "case7",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p3": {
+   "case": "case1",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p1": {
+   "case": "case2",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p6": {
+   "case": "case3",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p2": {
+   "case": "case4",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p5": {
+   "case": "case5",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  },
+  "run3/p4": {
+   "case": "case6",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": true
+  },
+  "run3/p7": {
+   "case": "case7",
+   "y": 0.0,
+   "u": 0.0,
+   "metrics": 0.0,
+   "same_file_as_base": true,
+   "unchanged": false
+  }
+ },
+ "base_u_range": {
+  "0.5": {
+   "min": 0.47968748686091034,
+   "max": 1.0588282152335822,
+   "min_after_0_5s": 0.49997115830747185
+  },
+  "1.0": {
+   "min": 0.9773436159433939,
+   "max": 1.8,
+   "min_after_0_5s": 1.0000669274377034
+  },
+  "1.5": {
+   "min": 1.5004874668599617,
+   "max": 1.8,
+   "min_after_0_5s": 1.5004874668599617
+  },
+  "-1.5": {
+   "min": -1.8,
+   "max": -1.290145244719632,
+   "min_after_0_5s": -1.5004874668599617
+  },
+  "1.5→-1.5 (0.6 s)": {
+   "min": -1.8,
+   "max": 1.8,
+   "min_after_0_5s": -1.8
+  }
+ },
+ "defects": {
+  "case1": {
+   "answer": "출력을 한 주기 늦게 적용",
+   "y_gap": [
+    0.06540978451090604,
+    0.11501759372611897,
+    0.1201162372182541
+   ],
+   "differs_from_expected": [
+    true,
+    true,
+    true
+   ],
+   "settling_s": [
+    0.217,
+    0.322,
+    0.381
+   ],
+   "overshoot_pct": [
+    14.20473284081709,
+    0.0,
+    0.0
+   ]
+  },
+  "case2": {
+   "answer": "적분을 먼저 갱신해 같은 주기 출력에 반영(Backward Euler)",
+   "y_gap": [
+    0.020771780650970628,
+    0.04422447695903431,
+    0.03227697536928331
+   ],
+   "differs_from_expected": [
+    true,
+    true,
+    true
+   ],
+   "settling_s": [
+    0.17300000000000001,
+    0.335,
+    0.399
+   ],
+   "overshoot_pct": [
+    3.809344682813709,
+    0.0,
+    0.0
+   ]
+  },
+  "case3": {
+   "answer": "플랜트의 시정수 0.02 s를 0.025 s로 계산",
+   "y_gap": [
+    0.022588926414349342,
+    0.03909771586689198,
+    0.0515905805336232
+   ],
+   "differs_from_expected": [
+    true,
+    true,
+    true
+   ],
+   "settling_s": [
+    0.23,
+    0.14400000000000002,
+    0.368
+   ],
+   "overshoot_pct": [
+    8.23322229544894,
+    0.0,
+    0.0
+   ]
+  },
+  "case4": {
+   "answer": "제한에 걸려도 적분을 멈추지 않음",
+   "y_gap": [
+    0.0,
+    0.11871555239009113,
+    0.27247025814803605
+   ],
+   "differs_from_expected": [
+    false,
+    true,
+    true
+   ],
+   "settling_s": [
+    0.212,
+    0.258,
+    null
+   ],
+   "overshoot_pct": [
+    4.979791338847739,
+    7.8273561345424625,
+    16.245490438657605
+   ]
+  },
+  "case5": {
+   "answer": "정착 시간을 처음 들어온 시각으로 계산",
+   "y_gap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "differs_from_expected": [
+    true,
+    false,
+    false
+   ],
+   "settling_s": [
+    0.10300000000000001,
+    0.24,
+    0.37
+   ],
+   "overshoot_pct": [
+    4.979791338847739,
+    0.0,
+    0.0
+   ]
+  },
+  "case6": {
+   "answer": "결함 없음",
+   "y_gap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "differs_from_expected": [
+    false,
+    false,
+    false
+   ],
+   "settling_s": [
+    0.212,
+    0.24,
+    0.37
+   ],
+   "overshoot_pct": [
+    4.979791338847739,
+    0.0,
+    0.0
+   ]
+  },
+  "case7": {
+   "answer": "출력을 한 주기 늦게 적용 + 적분을 먼저 갱신해 같은 주기 출력에 반영",
+   "y_gap": [
+    0.05641431818051161,
+    0.11501759372611897,
+    0.1201162372182541
+   ],
+   "differs_from_expected": [
+    true,
+    true,
+    true
+   ],
+   "settling_s": [
+    0.275,
+    0.352,
+    0.40900000000000003
+   ],
+   "overshoot_pct": [
+    14.11786394424308,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "csv": {
+  "d2": {
+   "case": "case1",
+   "max_gap": 4.99687881183597e-07
+  },
+  "d4": {
+   "case": "case2",
+   "max_gap": 4.999821119899828e-07
+  },
+  "d1": {
+   "case": "case3",
+   "max_gap": 4.999325395882437e-07
+  },
+  "d5": {
+   "case": "case4",
+   "max_gap": 4.994163180782607e-07
+  },
+  "d3": {
+   "case": "case6",
+   "max_gap": 4.992243196610957e-07
+  },
+  "d6": {
+   "case": "case7",
+   "max_gap": 4.998716316428897e-07
+  }
+ },
+ "cause_match_by_reading": {
+  "code": {
+   "run1": "7/7",
+   "run2": "7/7",
+   "run3": "7/7"
+  },
+  "data": {
+   "run1": "6/6",
+   "run2": "6/6",
+   "run3": "6/6"
+  }
+ },
+ "same_response": {
+  "Forward Euler에 Kp 2.2 / case2": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.0,
+    "1.5→-1.5 (0.6 s)": 0.0
+   },
+   "u_gap_three_steps": 2.220446049250313e-16
+  },
+  "u만 플랜트 쪽에서 10 ms 지연 / case1": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.0,
+    "1.5→-1.5 (0.6 s)": 0.0
+   },
+   "u_gap_three_steps": 1.8
+  },
+  "u와 외란을 함께 10 ms 지연 / case1": {
+   "y_gap": {
+    "0.5": 0.012504925559517488,
+    "1.0": 0.012504925559517543,
+    "1.5": 0.012504925559518654,
+    "-1.5": 0.01250492555951599,
+    "1.5→-1.5 (0.6 s)": 0.012504925559518654
+   },
+   "u_gap_three_steps": 1.8
+  },
+  "오차 방향을 보지 않고 적분 정지 / 기준": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.0,
+    "1.5→-1.5 (0.6 s)": 0.0
+   },
+   "u_gap_three_steps": 0.0
+  },
+  "하한 -1.8 없음 / 기준": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.5044644146769646,
+    "1.5→-1.5 (0.6 s)": 1.0324204790977054
+   },
+   "u_gap_three_steps": 0.0
+  },
+  "외란을 더한 뒤 다시 제한 / 기준": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.0,
+    "1.5→-1.5 (0.6 s)": 0.09941434538810423
+   },
+   "u_gap_three_steps": 0.0
+  },
+  "외란을 제한 앞에 더함 / 기준": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.0,
+    "1.5": 0.0,
+    "-1.5": 0.0,
+    "1.5→-1.5 (0.6 s)": 0.09941434538810423
+   },
+   "u_gap_three_steps": 0.20000000000000007
+  },
+  "적분 정지 대신 적분값을 ±1.8로 제한 / 기준": {
+   "y_gap": {
+    "0.5": 0.0,
+    "1.0": 0.11871555239009113,
+    "1.5": 0.20834396718949777,
+    "-1.5": 0.20834396718949777,
+    "1.5→-1.5 (0.6 s)": 0.33143116687235596
+   },
+   "u_gap_three_steps": 0.3452234031926864
+  }
+ },
+ "per_data": {
+  "오차 방향을 보지 않음": {
+   "d2": 0.0,
+   "d4": 0.0,
+   "d1": 0.0,
+   "d5": null,
+   "d3": 0.0,
+   "d6": 0.0
+  },
+  "하한 없음": {
+   "d2": 0.0,
+   "d4": 0.0,
+   "d1": 0.0,
+   "d5": 0.0,
+   "d3": 0.0,
+   "d6": 0.0
+  },
+  "외란 뒤 다시 제한": {
+   "d2": 0.0,
+   "d4": 0.0,
+   "d1": 0.0,
+   "d5": 0.0,
+   "d3": 0.0,
+   "d6": 0.0
+  }
+ },
+ "random_inputs": {
+  "count": 300,
+  "saturated": 300,
+  "max_y_gap": {
+   "Kp 2.2 / case2": 1.7763568394002505e-15,
+   "오차 방향을 보지 않음 / 기준": 0.0
+  }
+ },
+ "other_settings": {
+  "Ki 10: Kp 2.2 / case2": 0.010532461230530143,
+  "적분 초기값 2.5: 오차 방향을 보지 않음 / 기준": 0.03599354096923291
+ }
+}
