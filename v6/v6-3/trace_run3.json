@@ -1,0 +1,14 @@
+{
+  "REQ-01": {"code": ["limit_command"], "tests": ["test_command_limit"]},
+  "REQ-02": {"code": ["shape_command"], "tests": ["test_command_rate_limit"]},
+  "REQ-03": {"code": ["Controller.update"], "tests": ["test_controller_first_step"]},
+  "REQ-04": {"code": ["limit_output", "Controller.update"], "tests": ["test_output_range"]},
+  "REQ-05": {"code": ["Controller.update"], "tests": ["test_output_limit"]},
+  "REQ-06": {"code": ["Smoother.__init__", "Smoother.update"], "tests": ["test_filter_step"]},
+  "REQ-07": {"code": ["RangeMonitor.update"], "tests": ["test_sensor_fault"]},
+  "REQ-08": {"code": [], "tests": []},
+  "REQ-09": {"code": ["LimitMonitor.update"], "tests": ["test_overcurrent_time", "test_overcurrent_latch"]},
+  "REQ-10": {"code": ["LimitMonitor.update", "LimitMonitor.reset", "select_output"], "tests": ["test_overcurrent_latch", "test_sensor_fault_output"]},
+  "REQ-11": {"code": ["pack_status"], "tests": []},
+  "REQ-12": {"code": ["load_gains"], "tests": ["test_gains_crc"]}
+}

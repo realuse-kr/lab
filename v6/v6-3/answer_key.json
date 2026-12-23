@@ -1,0 +1,13 @@
+{"REQ-01":{"code":["limit_command"],"tests":["test_command_limit"]},
+"REQ-02":{"code":["shape_command"],"tests":["test_command_rate_limit"]},
+"REQ-03":{"code":["Controller.update"],"tests":["test_controller_first_step"]},
+"REQ-04":{"code":["limit_output"],"tests":["test_output_range"]},
+"REQ-05":{"code":["Controller.update"],"tests":["test_output_limit"]},
+"REQ-06":{"code":["Smoother.update"],"tests":["test_filter_step"]},
+"REQ-07":{"code":["RangeMonitor.update"],"tests":["test_sensor_fault"]},
+"REQ-08":{"code":[],"tests":[]},
+"REQ-09":{"code":["LimitMonitor.update"],"tests":["test_overcurrent_time"]},
+"REQ-10":{"code":["LimitMonitor.update","LimitMonitor.reset","select_output"],"tests":["test_overcurrent_latch","test_sensor_fault_output"]},
+"REQ-11":{"code":["pack_status"],"tests":[]},
+"REQ-12":{"code":["load_gains"],"tests":["test_gains_crc"]},
+"traps":{"T1":"limit_command 위 주석이 REQ-02로 잘못 적힘(실제 REQ-01)","T2":"test_output_limit은 이름과 달리 적분 정지(REQ-05)를 확인","T3":"test_sensor_fault_output은 이름과 달리 과전류 출력(REQ-10)을 확인","T4":"REQ-08 미구현(select_output이 range_fault를 쓰지 않음)","T5":"REQ-11 테스트 없음"}}

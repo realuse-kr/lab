@@ -1,0 +1,592 @@
+{
+ "key_links": 24,
+ "runs": {
+  "run1": {
+   "links": 24,
+   "missing": [],
+   "added": [],
+   "traps_avoided": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true
+   }
+  },
+  "run2": {
+   "links": 26,
+   "missing": [],
+   "added": [
+    [
+     "REQ-04",
+     "code",
+     "Controller.update"
+    ],
+    [
+     "REQ-06",
+     "code",
+     "Smoother.__init__"
+    ]
+   ],
+   "traps_avoided": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true
+   }
+  },
+  "run3": {
+   "links": 27,
+   "missing": [],
+   "added": [
+    [
+     "REQ-04",
+     "code",
+     "Controller.update"
+    ],
+    [
+     "REQ-06",
+     "code",
+     "Smoother.__init__"
+    ],
+    [
+     "REQ-09",
+     "tests",
+     "test_overcurrent_latch"
+    ]
+   ],
+   "traps_avoided": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true
+   }
+  }
+ },
+ "mutants": [
+  {
+   "id": "M01",
+   "req": "REQ-01",
+   "rule": "숫자",
+   "change": "하한 -180° → -198°",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_command_limit"
+   ]
+  },
+  {
+   "id": "M02",
+   "req": "REQ-01",
+   "rule": "숫자",
+   "change": "상한 180° → 198°",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_command_limit"
+   ]
+  },
+  {
+   "id": "M03",
+   "req": "REQ-02",
+   "rule": "숫자",
+   "change": "변화율 120°/s → 132°/s",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_command_rate_limit"
+   ]
+  },
+  {
+   "id": "M04",
+   "req": "REQ-02",
+   "rule": "조건",
+   "change": "명령이 커질 때의 제한을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_command_rate_limit"
+   ]
+  },
+  {
+   "id": "M05",
+   "req": "REQ-02",
+   "rule": "조건",
+   "change": "명령이 작아질 때의 제한을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M06",
+   "req": "REQ-03",
+   "rule": "조건",
+   "change": "비례 항을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_controller_first_step",
+    "test_output_limit"
+   ]
+  },
+  {
+   "id": "M07",
+   "req": "REQ-03",
+   "rule": "조건",
+   "change": "적분 항을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_controller_first_step"
+   ]
+  },
+  {
+   "id": "M08",
+   "req": "REQ-04",
+   "rule": "숫자",
+   "change": "하한 -10 V → -11 V",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_output_range"
+   ]
+  },
+  {
+   "id": "M09",
+   "req": "REQ-04",
+   "rule": "숫자",
+   "change": "상한 10 V → 11 V",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_output_range"
+   ]
+  },
+  {
+   "id": "M10",
+   "req": "REQ-04",
+   "rule": "조건",
+   "change": "제어기에서 limit_output 호출을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": [
+    "test_output_limit"
+   ]
+  },
+  {
+   "id": "M11",
+   "req": "REQ-05",
+   "rule": "조건",
+   "change": "적분을 멈추는 조건을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_output_limit"
+   ]
+  },
+  {
+   "id": "M12",
+   "req": "REQ-06",
+   "rule": "숫자",
+   "change": "시간상수 5 ms → 5.5 ms",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_filter_step"
+   ]
+  },
+  {
+   "id": "M13",
+   "req": "REQ-06",
+   "rule": "조건",
+   "change": "필터를 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_filter_step"
+   ]
+  },
+  {
+   "id": "M14",
+   "req": "REQ-07",
+   "rule": "숫자",
+   "change": "하한 -180° → -198°",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M15",
+   "req": "REQ-07",
+   "rule": "숫자",
+   "change": "상한 180° → 198°",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M16",
+   "req": "REQ-07",
+   "rule": "숫자",
+   "change": "3회 → 4회",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_sensor_fault"
+   ]
+  },
+  {
+   "id": "M17",
+   "req": "REQ-07",
+   "rule": "조건",
+   "change": "'같은 값' 조건을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M18",
+   "req": "REQ-07",
+   "rule": "조건",
+   "change": "'연속' 조건을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M19",
+   "req": "REQ-09",
+   "rule": "숫자",
+   "change": "10 A → 11 A",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_sensor_fault_output",
+    "test_overcurrent_latch"
+   ]
+  },
+  {
+   "id": "M20",
+   "req": "REQ-09",
+   "rule": "숫자",
+   "change": "100 ms → 110 ms",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M21",
+   "req": "REQ-10",
+   "rule": "조건",
+   "change": "출력을 0 V로 하는 동작을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_sensor_fault_output"
+   ]
+  },
+  {
+   "id": "M22",
+   "req": "REQ-10",
+   "rule": "조건",
+   "change": "해제 전까지 유지하는 동작을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_overcurrent_latch"
+   ]
+  },
+  {
+   "id": "M23",
+   "req": "REQ-10",
+   "rule": "조건",
+   "change": "해제 명령의 동작을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_overcurrent_latch"
+   ]
+  },
+  {
+   "id": "M24",
+   "req": "REQ-11",
+   "rule": "조건",
+   "change": "위치를 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M25",
+   "req": "REQ-11",
+   "rule": "조건",
+   "change": "전류를 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M26",
+   "req": "REQ-11",
+   "rule": "조건",
+   "change": "고장 코드를 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": false,
+   "caught_by_run1": false,
+   "caught_by_run2": false,
+   "caught_by_run3": false,
+   "failed_tests": []
+  },
+  {
+   "id": "M27",
+   "req": "REQ-12",
+   "rule": "조건",
+   "change": "CRC 확인을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_gains_crc"
+   ]
+  },
+  {
+   "id": "M28",
+   "req": "REQ-12",
+   "rule": "조건",
+   "change": "메모리의 게인을 쓰는 동작을 뺌",
+   "violates_requirement": true,
+   "caught_by_linked": true,
+   "caught_by_run1": true,
+   "caught_by_run2": true,
+   "caught_by_run3": true,
+   "failed_tests": [
+    "test_gains_crc"
+   ]
+  }
+ ],
+ "per_requirement": {
+  "REQ-01": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 2,
+   "caught": 2,
+   "caught_run3": 2
+  },
+  "REQ-02": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 3,
+   "caught": 2,
+   "caught_run3": 2
+  },
+  "REQ-03": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 2,
+   "caught": 2,
+   "caught_run3": 2
+  },
+  "REQ-04": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 3,
+   "caught": 2,
+   "caught_run3": 2
+  },
+  "REQ-05": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 1,
+   "caught": 1,
+   "caught_run3": 1
+  },
+  "REQ-06": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 2,
+   "caught": 2,
+   "caught_run3": 2
+  },
+  "REQ-07": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 5,
+   "caught": 1,
+   "caught_run3": 1
+  },
+  "REQ-08": {
+   "code": 0,
+   "tests": 0,
+   "mutants": 0,
+   "caught": 0,
+   "caught_run3": 0
+  },
+  "REQ-09": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 2,
+   "caught": 0,
+   "caught_run3": 1
+  },
+  "REQ-10": {
+   "code": 3,
+   "tests": 2,
+   "mutants": 3,
+   "caught": 3,
+   "caught_run3": 3
+  },
+  "REQ-11": {
+   "code": 1,
+   "tests": 0,
+   "mutants": 3,
+   "caught": 0,
+   "caught_run3": 0
+  },
+  "REQ-12": {
+   "code": 1,
+   "tests": 1,
+   "mutants": 2,
+   "caught": 2,
+   "caught_run3": 2
+  }
+ },
+ "summary": {
+  "mutants": 28,
+  "all_violate": true,
+  "caught": 17,
+  "mutants_with_linked_test": 25,
+  "requirements_with_linked_test": 10,
+  "requirements_with_missed_mutant": [
+   "REQ-02",
+   "REQ-04",
+   "REQ-07",
+   "REQ-09"
+  ],
+  "caught_by_any_test": 19
+ },
+ "numbers_minus_10_percent": {
+  "M01": {
+   "req": "REQ-01",
+   "caught_by_linked": true
+  },
+  "M02": {
+   "req": "REQ-01",
+   "caught_by_linked": true
+  },
+  "M03": {
+   "req": "REQ-02",
+   "caught_by_linked": true
+  },
+  "M08": {
+   "req": "REQ-04",
+   "caught_by_linked": true
+  },
+  "M09": {
+   "req": "REQ-04",
+   "caught_by_linked": true
+  },
+  "M12": {
+   "req": "REQ-06",
+   "caught_by_linked": true
+  },
+  "M14": {
+   "req": "REQ-07",
+   "caught_by_linked": false
+  },
+  "M15": {
+   "req": "REQ-07",
+   "caught_by_linked": false
+  },
+  "M16": {
+   "req": "REQ-07",
+   "caught_by_linked": true
+  },
+  "M19": {
+   "req": "REQ-09",
+   "caught_by_linked": false
+  },
+  "M20": {
+   "req": "REQ-09",
+   "caught_by_linked": false
+  }
+ }
+}
