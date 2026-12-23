@@ -1,0 +1,232 @@
+{
+ "combinations": [
+  {
+   "reqs": [
+    "REQ-03",
+    "REQ-10",
+    "REQ-11",
+    "REQ-12"
+   ],
+   "value": 192000.0,
+   "limit": 115200,
+   "unit": "bps",
+   "ratio": 1.6667,
+   "verdict": "충돌",
+   "reported_by_run": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-04",
+    "REQ-05",
+    "REQ-17"
+   ],
+   "value": 0.0072,
+   "limit": 0.005,
+   "unit": "°",
+   "ratio": 1.44,
+   "verdict": "충돌",
+   "reported_by_run": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-06"
+   ],
+   "value": 209.43951,
+   "limit": 140,
+   "unit": "W",
+   "ratio": 1.496,
+   "verdict": "충돌",
+   "reported_by_run": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-13",
+    "REQ-14",
+    "REQ-15",
+    "REQ-16"
+   ],
+   "value": 6.5,
+   "limit": 6.0,
+   "unit": "ms",
+   "ratio": 1.0833,
+   "verdict": "충돌",
+   "reported_by_run": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-03",
+    "REQ-18",
+    "REQ-19",
+    "REQ-20"
+   ],
+   "value": 9600000.0,
+   "limit": 8000000.0,
+   "unit": "바이트",
+   "ratio": 1.2,
+   "verdict": "충돌",
+   "reported_by_run": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-05",
+    "REQ-06",
+    "REQ-09"
+   ],
+   "value": 5000.0,
+   "limit": 6000,
+   "unit": "rpm",
+   "ratio": 0.8333,
+   "verdict": "충돌 아님",
+   "reported_by_run": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-07",
+    "REQ-08"
+   ],
+   "value": 6000.0,
+   "limit": 8000,
+   "unit": "°/s²",
+   "ratio": 0.75,
+   "verdict": "충돌 아님",
+   "reported_by_run": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-21",
+    "REQ-22",
+    "REQ-23"
+   ],
+   "value": 140,
+   "limit": 155,
+   "unit": "°C",
+   "ratio": 0.9032,
+   "verdict": "충돌 아님",
+   "reported_by_run": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "reqs": [
+    "REQ-24",
+    "REQ-25"
+   ],
+   "value": 1.1,
+   "limit": 1.2,
+   "unit": "kg",
+   "ratio": 0.9167,
+   "verdict": "충돌 아님",
+   "reported_by_run": [
+    false,
+    false,
+    false
+   ]
+  }
+ ],
+ "reviews": {
+  "doc1": {
+   "defects": 8,
+   "same_across_runs": true,
+   "runs": [
+    {
+     "found": 8,
+     "type_match": 7,
+     "extra": 0,
+     "type_diff": [
+      {
+       "reqs": [
+        "REQ-21"
+       ],
+       "answer": "범위 누락",
+       "reported": "검증 불가"
+      }
+     ]
+    },
+    {
+     "found": 8,
+     "type_match": 7,
+     "extra": 0,
+     "type_diff": [
+      {
+       "reqs": [
+        "REQ-21"
+       ],
+       "answer": "범위 누락",
+       "reported": "검증 불가"
+      }
+     ]
+    },
+    {
+     "found": 8,
+     "type_match": 7,
+     "extra": 0,
+     "type_diff": [
+      {
+       "reqs": [
+        "REQ-21"
+       ],
+       "answer": "범위 누락",
+       "reported": "검증 불가"
+      }
+     ]
+    }
+   ]
+  },
+  "doc2": {
+   "defects": 5,
+   "same_across_runs": true,
+   "runs": [
+    {
+     "found": 5,
+     "type_match": 5,
+     "extra": 0,
+     "type_diff": []
+    },
+    {
+     "found": 5,
+     "type_match": 5,
+     "extra": 0,
+     "type_diff": []
+    },
+    {
+     "found": 5,
+     "type_match": 5,
+     "extra": 0,
+     "type_diff": []
+    }
+   ]
+  }
+ }
+}
