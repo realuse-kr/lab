@@ -1,0 +1,1 @@
+{"wn_rad_s": 5.0, "zeta": 0.4, "Ts_s": 0.05, "N": 400, "N_train": 200, "input_hold_samples": 4, "noise_e_std": 0.1, "noise_ar1": 0.8, "seed": 1}
