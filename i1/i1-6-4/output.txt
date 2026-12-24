@@ -1,0 +1,78 @@
+$ python3 compare_i164.py
+AIC: 3차  AIC -3850.87  교차검증 오차 0.01953  검증 오차 0.02061  시뮬레이션 오차 0.15005
+교차검증: 5차  AIC -3850.15  교차검증 오차 0.01950  검증 오차 0.02077  시뮬레이션 오차 0.15130
+
+$ python3 run_i164.py
+데이터 한 벌 seed 5000 {'aic': 3, 'cv': 5}
+  2차 aic -3850.49209  cv 0.01952  val 0.02053  sim 0.15056  step 0.01332
+  3차 aic -3850.87005  cv 0.01953  val 0.02061  sim 0.15005  step 0.01249
+  4차 aic -3848.84820  cv 0.01953  val 0.02065  sim 0.15178  step 0.02170
+  5차 aic -3850.14793  cv 0.01950  val 0.02077  sim 0.15130  step 0.01610
+  6차 aic -3846.54360  cv 0.01955  val 0.02079  sim 0.15169  step 0.01804
+  7차 aic -3846.26636  cv 0.01955  val 0.02092  sim 0.15027  step 0.01010
+[arx]
+  folds 2 {'same': 345, 'cv_lower': 52, 'cv_higher': 103}
+  folds 5 {'same': 413, 'cv_lower': 34, 'cv_higher': 53}
+  folds 10 {'same': 434, 'cv_lower': 30, 'cv_higher': 36}
+  pick_range {'aic': [2, 14], 'cv': [2, 16]}
+  differ 87
+  order_gap {'median': 1.0, 'max': 14.0}
+  aic_of_cv_pick_minus_min {'median': 1.2322209274921079, 'max': 9.82043781252787}
+  aic_gap_over_2 22
+  max_order_picked 0
+  cv_rms_of_aic_pick_over_min_percent {'median': 0.09486461965759752, 'max': 1.3137581713969837}
+  val_diff_percent {'median': 0.6296772220144353, 'max': 5.940813777319054}
+  sim_diff_percent {'median': 0.4847104039969352, 'max': 5.0876792725152775}
+  step_diff_percent {'median': 47.276454076654815, 'max': 744.294752013984}
+  step_between_models {'median': 0.010016658913782159, 'max': 0.041050079809421235}
+  low_smaller {'val': 75, 'sim': 57, 'step': 62}
+  same_order_val_step 58
+  max_pole 0.9187537651750037
+  decide 0.005 {'stage': [52, 17, 18], 'low_chosen': [51, 8, 18], 'step_smaller': [38, 8, 12], 'step_median': 0.016065819515348415}
+  decide 0.01 {'stage': [23, 15, 49], 'low_chosen': [23, 12, 49], 'step_smaller': [17, 13, 33], 'step_median': 0.016065819515348415}
+  decide 0.02 {'stage': [9, 11, 67], 'low_chosen': [9, 8, 67], 'step_smaller': [6, 9, 48], 'step_median': 0.016065819515348415}
+  step_median {'aic': 0.017399601390660803, 'cv': 0.019906158484820878, 'low': 0.016065819515348415, 'high': 0.02059897320258241}
+[armax]
+  folds 2 {'same': 146, 'cv_lower': 273, 'cv_higher': 81}
+  folds 5 {'same': 263, 'cv_lower': 161, 'cv_higher': 76}
+  folds 10 {'same': 330, 'cv_lower': 127, 'cv_higher': 43}
+  pick_range {'aic': [5, 20], 'cv': [5, 20]}
+  differ 237
+  order_gap {'median': 2.0, 'max': 10.0}
+  aic_of_cv_pick_minus_min {'median': 1.7998120411048149, 'max': 11.556493446499644}
+  aic_gap_over_2 111
+  max_order_picked 2
+  cv_rms_of_aic_pick_over_min_percent {'median': 0.2186182024208172, 'max': 2.2872906713155006}
+  val_diff_percent {'median': 0.5214079583318432, 'max': 4.062811652013232}
+  sim_diff_percent {'median': 0.7147231516052122, 'max': 6.285801165675342}
+  step_diff_percent {'median': 35.331240505138275, 'max': 825.0865269863754}
+  step_between_models {'median': 0.007838591016772416, 'max': 0.03288648713874933}
+  low_smaller {'val': 107, 'sim': 121, 'step': 109}
+  same_order_val_step 131
+  max_pole 0.9416511458664863
+  decide 0.005 {'stage': [125, 62, 50], 'low_chosen': [59, 24, 50], 'step_smaller': [71, 36, 20], 'step_median': 0.017382199372053455}
+  decide 0.01 {'stage': [65, 52, 120], 'low_chosen': [36, 21, 120], 'step_smaller': [42, 29, 58], 'step_median': 0.0170745454212207}
+  decide 0.02 {'stage': [11, 31, 195], 'low_chosen': [8, 15, 195], 'step_smaller': [5, 19, 94], 'step_median': 0.01838786609033216}
+  step_median {'aic': 0.0170745454212207, 'cv': 0.018746344108153908, 'low': 0.018746344108153908, 'high': 0.017659456816110284}
+[white]
+  folds 2 {'same': 160, 'cv_lower': 273, 'cv_higher': 67}
+  folds 5 {'same': 287, 'cv_lower': 150, 'cv_higher': 63}
+  folds 10 {'same': 342, 'cv_lower': 116, 'cv_higher': 42}
+  pick_range {'aic': [11, 20], 'cv': [10, 20]}
+  differ 213
+  order_gap {'median': 2.0, 'max': 8.0}
+  aic_of_cv_pick_minus_min {'median': 1.7222633891360601, 'max': 18.3855440678808}
+  aic_gap_over_2 97
+  max_order_picked 19
+  cv_rms_of_aic_pick_over_min_percent {'median': 0.2368872896373997, 'max': 2.768626036810251}
+  val_diff_percent {'median': 0.5127768569600066, 'max': 4.5984630693686634}
+  sim_diff_percent {'median': 0.23766732295440463, 'max': 3.1503160289940046}
+  step_diff_percent {'median': 17.86636384910254, 'max': 243.72259712417525}
+  step_between_models {'median': 0.003666765034816735, 'max': 0.02171760688321761}
+  low_smaller {'val': 96, 'sim': 145, 'step': 114}
+  same_order_val_step 111
+  max_pole 0.9424379661679042
+  decide 0.005 {'stage': [108, 10, 95], 'low_chosen': [46, 10, 95], 'step_smaller': [55, 9, 38], 'step_median': 0.01050165048855403}
+  decide 0.01 {'stage': [50, 6, 157], 'low_chosen': [24, 6, 157], 'step_smaller': [29, 3, 80], 'step_median': 0.010201800648958086}
+  decide 0.02 {'stage': [12, 0, 201], 'low_chosen': [5, 0, 201], 'step_smaller': [6, 0, 107], 'step_median': 0.009590042033069988}
+  step_median {'aic': 0.011020533182545464, 'cv': 0.010375808806482652, 'low': 0.009590042033069988, 'high': 0.011025042736426417}
