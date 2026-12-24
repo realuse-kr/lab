@@ -1,0 +1,12 @@
+{
+  "wn_rad_s": 5.0,
+  "zeta": 0.4,
+  "Ts_s": 0.05,
+  "N": 508,
+  "hold_samples": 4,
+  "prbs_stages": 7,
+  "prbs_taps": [7, 6],
+  "noise_v_std": 0.14,
+  "noise_first_seed": 5000,
+  "repeats": 500
+}
