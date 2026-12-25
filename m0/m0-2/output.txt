@@ -1,0 +1,31 @@
+$ python3 power_m002.py
+직선 쪽 F·v = 80000 N × 0.200 m/s = 16000 W
+축 쪽 T·ω = 39.419 N·m × 502.655 rad/s = 19814.2 W
+축 쪽 - 직선 쪽 = 3814.2 W
+n [rpm]   ω [rad/s]   T = P/ω [N·m]
+   1200     125.664         157.677
+   2400     251.327          78.838
+   4800     502.655          39.419
+   9600    1005.310          19.710
+rpm을 그대로 넣으면 P/n = 4.128 (단위가 맞지 않는 값)
+
+$ python3 run_m002.py (나머지 계산)
+P_load_W 16000.0
+P_shaft_W 19814.241486068113
+eta_total 0.8075
+shaft_over_load 1.238390092879257
+loss_W 3814.241486068113
+loss_over_shaft 0.19250000000000006
+n_work_rpm 4800.0
+w_work_rads 502.6548245743669
+T_work_Nm 39.41918095155303
+screw_rev_per_s 20.0
+screw_rpm 1200.0
+chain {'P_shaft_W': 19814.241486068113, 'P_gear_out_W': 18823.529411764706, 'gear_loss_W': 990.7120743034066, 'P_screw_out_W': 16000.0, 'screw_loss_W': 2823.5294117647063}
+const_power [{'n_rpm': 1200, 'w_rads': 125.66370614359172, 'T_Nm': 157.67672380621212, 'ratio_lead10': 1.0, 'P_check_W': 19814.241486068113}, {'n_rpm': 2400, 'w_rads': 251.32741228718345, 'T_Nm': 78.83836190310606, 'ratio_lead10': 2.0, 'P_check_W': 19814.241486068113}, {'n_rpm': 4800, 'w_rads': 502.6548245743669, 'T_Nm': 39.41918095155303, 'ratio_lead10': 4.0, 'P_check_W': 19814.241486068113}, {'n_rpm': 9600, 'w_rads': 1005.3096491487338, 'T_Nm': 19.709590475776515, 'ratio_lead10': 8.0, 'P_check_W': 19814.241486068113}]
+T_ratio_1200_over_9600 8.0
+units {'W_at_1Nm_1rps': 6.283185307179585, 'W_at_1Nm_2rps': 12.56637061435917, 'rpm_4800_rev_per_s': 80.0, 'rads_per_rpm': 0.10471975511965977, 'rpm_per_rads': 9.549296585513721, 'wrong_P_over_n': 4.12796697626419, 'wrong_factor': 9.549296585513721, 'T_from_kW_rpm_coeff': 9549.29658551372, 'mm_rpm_to_rads_diff': 0.0}
+moog_col2 {'F_lbf': 20000, 'v_in_per_s': 6.78, 'hp': 20.5, 'stall_lbf': 21727, 'F_N': 88964.43230521, 'v_mps': 0.172212, 'Fv_W': 15320.742816144824, 'hp_W': 15286.84736743654, 'Fv_over_hp': 1.0022172949002217, 'stall_N': 96646.51103476487}
+sabca_vega_stage1 {'stall_kN': 100.0, 'noload_mm_per_s': 400.0, 'output_kW_one_of_2x': 16.0, 'stall_x_noload_kW': 40.0, 'output_over_product': 0.4, 'product_over_output': 2.5}
+exercise_S {'P_shaft_W': 1294.1176470588236, 'T_750_Nm': 16.477217637749167, 'T_1500_Nm': 8.238608818874583}
+ref_target_L {'P_work': 19814.241486068113, 'P_load_work': 16000.0, 'T_work': 39.41918095155303, 'n_work': 4800.0, 'diff_P_work': 0.0, 'diff_T_work': 0.0}
