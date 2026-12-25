@@ -1,0 +1,156 @@
+{
+ "target_L": {
+  "stall_kN": 100.0,
+  "noload_mmps": 400.0,
+  "work_kN": 80.0,
+  "work_mmps": 200.0,
+  "lead_mm": 10.0,
+  "ratio": 4.0,
+  "eta_screw": 0.85,
+  "eta_gear": 0.95,
+  "eta_total": 0.8075,
+  "T_stall": 49.273976189441285,
+  "T_work": 39.41918095155303,
+  "n_work": 4800.0,
+  "n_noload": 9600.0,
+  "screw_rps_noload": 40.0,
+  "P_load_work": 16000.0,
+  "P_work": 19814.241486068113,
+  "work_over_stall_force": 0.8,
+  "work_over_noload_speed": 0.5,
+  "T_work_over_T_stall": 0.8,
+  "max_abs_diff_vs_m0_motor": 0.0
+ },
+ "target_S": {
+  "stall_kN": 20.0,
+  "noload_mmps": 125.0,
+  "work_kN": 17.6,
+  "work_mmps": 62.5,
+  "lead_mm": 5.0,
+  "ratio": 1.0,
+  "eta_screw": 0.85,
+  "eta_gear": 1.0,
+  "eta_total": 0.85,
+  "T_stall": 18.724110951987686,
+  "T_work": 16.477217637749163,
+  "n_work": 750.0,
+  "n_noload": 1500.0,
+  "screw_rps_noload": 25.0,
+  "P_load_work": 1100.0,
+  "P_work": 1294.1176470588234,
+  "work_over_stall_force": 0.88,
+  "work_over_noload_speed": 0.5,
+  "T_work_over_T_stall": 0.88,
+  "max_abs_diff_vs_m0_motor": 0.0
+ },
+ "sabca_vega": {
+  "stage": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "stall_kN": [
+   100.0,
+   30.0,
+   20.0,
+   2.5
+  ],
+  "noload_mmps": [
+   400.0,
+   275.0,
+   125.0,
+   80.0
+  ],
+  "output_each_kW": [
+   16.0,
+   5.4,
+   1.1,
+   0.14
+  ],
+  "vmin_V": [
+   270,
+   135,
+   45,
+   45
+  ],
+  "vmax_V": [
+   410,
+   210,
+   75,
+   75
+  ],
+  "stall_x_noload_kW": [
+   40.0,
+   8.25,
+   2.5,
+   0.2
+  ],
+  "ratio": [
+   0.4,
+   0.6545454545454545,
+   0.44000000000000006,
+   0.7000000000000001
+  ],
+  "product_over_output": [
+   2.5,
+   1.5277777777777777,
+   2.2727272727272725,
+   1.4285714285714286
+  ],
+  "ratio_min": 0.4,
+  "ratio_max": 0.7000000000000001
+ },
+ "isro": {
+  "T_ideal": 63.66197723675813,
+  "T_public_max": 69.0,
+  "ideal_over_public": 0.9226373512573642,
+  "speed_800rpm_mmps": 133.33333333333334,
+  "speed_1500rpm_mmps": 250.0,
+  "table_noload_mmps": [
+   135.0,
+   250.0
+  ]
+ },
+ "moog": {
+  "col2_stall_kN": 96.64651103476487,
+  "col2_kW": 15.28684736743654,
+  "col2_pp_kN": 88.96443230521,
+  "col2_pp_mmps": 172.21200000000002,
+  "col2_pp_FxV_kW": 15.320742816144822,
+  "col3_stall_kN": 52.48901506007389,
+  "col5_stall_kN": 14.189826952680994,
+  "flap_stall_kNm": 28.811131402042257,
+  "flap_work_kNm": 14.405565701021128,
+  "fin_stall_Nm": 338.95448708285005,
+  "fin_work_Nm": 225.96965805523337
+ },
+ "target_R": {
+  "stall_Nm": 28811.0,
+  "work_Nm": 14406.0,
+  "work_degps": 22.0,
+  "ratio": 1500.0,
+  "eta": 0.7,
+  "n_out_rpm": 3.6666666666666665,
+  "n_motor_rpm": 5500.0,
+  "T_motor": 13.719999999999999,
+  "P_motor": 7902.152721329524,
+  "P_out": 5531.5069049306685
+ },
+ "target_r": {
+  "stall_Nm": 339.0,
+  "work_Nm": 226.0,
+  "work_degps": 300.0,
+  "ratio": 100.0,
+  "eta": 0.8,
+  "n_out_rpm": 50.0,
+  "n_motor_rpm": 5000.0,
+  "T_motor": 2.8249999999999997,
+  "P_motor": 1479.1665410651942,
+  "P_out": 1183.3332328521556
+ },
+ "exercise_lead20mm": {
+  "T_stall": 98.54795237888257,
+  "n_noload": 4800.0
+ }
+}
