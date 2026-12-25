@@ -1,0 +1,26 @@
+[본문 코드 ipm_torque_m017.py의 main()]
+상전류 최댓값 300 A, psi_f 0.03820 Wb, L_d 30 µH, L_q 90 µH
+전류각 0도: 68.76 N·m (자석 토크만)
+최대 토크 75.03 N·m, 전류각 20.70도
+  자석 토크 64.32 N·m (85.7%)
+  릴럭턴스 토크 10.71 N·m (14.3%)
+표면 부착형 VM-L, 같은 전류: 80.89 N·m (전류각 0도)
+
+[이어지는 계산]
+inputs {'p': 4, 'psi_f_ipm_Wb': 0.038199893757288085, 'psi_f_spm_Wb': 0.044941051479162455, 'Ld_H': 3e-05, 'Lq_H': 9e-05, 'L_spm_H': 1.2e-05, 'I_amp_A': 300.0}
+torque_amplitudes {'magnet_Nm': 68.75980876311856, 'reluctance_Nm': 16.200000000000003, 'spm_Nm': 80.89389266249243}
+dTdbeta_quadratic {'a_sin2': 64.80000000000001, 'b_sin': 68.75980876311856, 'c': -32.400000000000006, 'sin_beta_max': 0.35346381112623343, 'note': 'dT/dβ = −A sinβ + 2B cos2β = 0, A = 1.5pψ_f·Ipk, B = 0.75pΔL·Ipk²'}
+beta_max_deg {'closed': 20.69932425348207, 'grid_0p01': 20.7, 'bounded_opt': 20.699323955669414}
+at_max {'beta_deg': 20.69932425348207, 'i_d_A': -106.03914333787003, 'i_q_A': 280.6344598943092, 'T_total': 75.03420489415944, 'T_magnet': 64.32123931557922, 'T_reluctance': 10.712965578580222, 'share_magnet_pct': 85.72255734076006, 'share_reluctance_pct': 14.277442659239938}
+at_beta0 {'T_total': 68.75980876311856, 'T_magnet': 68.75980876311856, 'T_reluctance': 0.0}
+at_beta90_T_total 6.194251800205575e-15
+beta_where_T_equals_beta0_deg 39.80161712630564
+gain_over_beta0_pct 9.125092468852758
+spm {'T_max': 80.89389266249243, 'beta_deg': 0.0, 'ipm_over_spm': 0.9275632859852483, 'ipm_minus_spm': -5.859687768332989, 'ipm_below_spm_pct': 7.243671401475171, 'magnet_loss_from_psi': 12.134083899373877, 'magnet_loss_from_angle': 4.4385694475393365, 'magnet_loss_total': 16.572653346913214, 'reluctance_gain': 10.712965578580222}
+k_check {'I_rms_A': 212.13203435596424, 'I_eq_A': 367.42346141747663, 'k': 0.22016528925619838, 'T_k_times_I_eq': 80.89389266249239, 'difference': -4.263256414560601e-14}
+crossover {'I_amp_A': 448.68350139650846, 'T_Nm': 120.9858500046681, 'beta_deg': 25.871896333797938, 'ipm_below_spm_for_1_to_447A': True, 'vm_l_I_peak_as_phase_amp_A': 408.2482904638631}
+table [{'beta_deg': 0.0, 'T_magnet': 68.75980876311856, 'T_reluctance': 0.0, 'T_total': 68.75980876311856}, {'beta_deg': 10.0, 'T_magnet': 67.71519276555591, 'T_reluctance': 5.540726321875834, 'T_total': 73.25591908743175}, {'beta_deg': 20.69932425348207, 'T_magnet': 64.32123931557922, 'T_reluctance': 10.712965578580222, 'T_total': 75.03420489415944}, {'beta_deg': 30.0, 'T_magnet': 59.54774114822053, 'T_reluctance': 14.029611541307906, 'T_total': 73.57735268952844}, {'beta_deg': 45.0, 'T_magnet': 48.62052704949133, 'T_reluctance': 16.200000000000003, 'T_total': 64.82052704949133}, {'beta_deg': 60.0, 'T_magnet': 34.379904381559285, 'T_reluctance': 14.029611541307911, 'T_total': 48.4095159228672}, {'beta_deg': 90.0, 'T_magnet': 4.210323985586863e-15, 'T_reluctance': 1.9839278146187126e-15, 'T_total': 6.194251800205575e-15}]
+exercise_Lq_60uH {'Lq_H': 6e-05, 'beta_deg': 12.36, 'T_total': 70.55338258036583, 'T_magnet': 67.16609074248379, 'T_reluctance': 3.387291837882042, 'share_reluctance_pct': 4.801033932035294}
+coenergy_check [{'theta_e_rad': 0.3, 'beta_deg': 0.0, 'T_dq': 68.75980876311856, 'T_coenergy': 68.75980875875598}, {'theta_e_rad': 1.1, 'beta_deg': 20.69932425348207, 'T_dq': 75.03420489415944, 'T_coenergy': 75.03420488852441}, {'theta_e_rad': 2.0, 'beta_deg': 45.0, 'T_dq': 64.82052704949133, 'T_coenergy': 64.8205270579183}, {'theta_e_rad': 4.0, 'beta_deg': 70.0, 'T_dq': 33.930398925129325, 'T_coenergy': 33.93039893140326}]
+coenergy_max_abs_diff 8.426965791841212e-09
+ref_check {'psi_f_spm': 0.044941051479162455, 'k': 0.22016528925619838, 'L': 1.2e-05}
