@@ -1,0 +1,25 @@
+$ python3 lorentz_torque_m003.py
+B_g = 0.9917 T, l = 0.080 m, r = 0.040 m, N_eff = 76
+도체 하나, 1 A: 힘 0.07934 N, 토크 0.003174 N·m
+도체 76개 벡터 합, 1 A: 토크 0.24119 N·m
+k = N_eff·B_g·l·r = 0.24119 N·m/A
+일하는 점 16.477 N·m → 전류 68.32 A
+$ (run_m003.py의 나머지 계산)
+force_per_conductor_1A_N 0.07933884297520662
+torque_per_conductor_1A_Nm 0.003173553719008265
+k_product_NmPerA 0.2411900826446281
+k_vector_sum_NmPerA 0.24119008264462816
+k_difference 5.551115123125783e-17
+torque_each_1A_min_max [0.003173553719008264, 0.0031735537190082652]
+force_radial_component_max_abs_N 6.938893903907228e-18
+conductors_under_N_S [40, 36]
+T_work_Nm 16.477217637749163
+I_work_A 68.3163149043191
+I_work_phase_rms_A 39.44244280005188
+force_per_conductor_work_N 5.420137380838541
+force_total_work_N 411.93044094372897
+torque_from_total_force_Nm 16.47721763774916
+torque_vector_sum_work_Nm 16.477217637749163
+T_stall_Nm 18.724110951987686
+I_stall_A 77.63217602763535
+exercise_r_0p044 {'k_NmPerA': 0.2653090909090909, 'I_work_A': 62.10574082210828, 'k_ratio': 1.0999999999999999}

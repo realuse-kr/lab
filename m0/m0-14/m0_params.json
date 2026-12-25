@@ -1,0 +1,34 @@
+{
+  "_note": "M0 고정 자료 (총괄 창, 2026-12-25). 모든 값은 가정이다. 실제 제품을 재현하지 않는다. A2까지 그대로 쓴다.",
+  "units": {"lbf_N": 4.4482216152605, "in_m": 0.0254, "hp_W": 745.6998715822702, "lb_kg": 0.45359237},
+  "mu0": 1.25663706212e-6,
+  "magnet": {"Br20_T": 1.20, "mu_r": 1.05, "alpha_Br_per_K": -0.0012, "g_m": 0.0010, "hm_m": 0.0050,
+             "_note": "NdFeB 소결 자석 가정 값. 감자 무릎은 다루지 않고 선형 구간만 쓴다. 철심 자기저항과 누설은 0으로 본다."},
+  "copper": {"alpha_R_per_K": 0.00393, "T_ref_C": 20.0},
+  "targets": {
+    "L": {"stall_N": 100000.0, "work_N": 80000.0, "work_v_mps": 0.200, "noload_v_mps": 0.400,
+          "lead_m": 0.010, "ratio": 4.0, "eta_screw": 0.85, "eta_gear": 0.95},
+    "S": {"stall_N": 20000.0, "work_N": 17600.0, "work_v_mps": 0.0625, "noload_v_mps": 0.125,
+          "lead_m": 0.005, "ratio": 1.0, "eta_screw": 0.85, "eta_gear": 1.0},
+    "R": {"stall_Nm": 28811.0, "work_Nm": 14406.0, "work_degps": 22.0, "ratio": 1500.0, "eta": 0.70},
+    "r": {"stall_Nm": 339.0, "work_Nm": 226.0, "work_degps": 300.0, "ratio": 100.0, "eta": 0.80}
+  },
+  "motors": {
+    "VM-S": {"for": "소형 S (20 kN)", "p": 4, "Vdc": 60.0, "r_gap_m": 0.040, "l_stack_m": 0.080, "N_eff": 76,
+             "R20_ohm": 0.060, "L_H": 3.0e-5, "J_kgm2": 2.3e-3,
+             "I_peak_A": 200.0, "Rth_KperW": 0.20, "tau_th_s": 600.0, "T_amb_C": 40.0, "T_wmax_C": 155.0,
+             "T0_Nm": 0.15},
+    "VM-L": {"for": "대형 L (100 kN)", "p": 4, "Vdc": 350.0, "r_gap_m": 0.050, "l_stack_m": 0.120, "N_eff": 37,
+             "R20_ohm": 0.020, "L_H": 1.2e-5, "J_kgm2": 8.5e-3,
+             "I_peak_A": 500.0, "Rth_KperW": 0.06, "tau_th_s": 900.0, "T_amb_C": 40.0, "T_wmax_C": 155.0,
+             "T0_Nm": 0.30}
+  },
+  "_motor_model": "등가 DC 모델: U = 선간전압 실효값, I = sqrt(3) x 상전류 실효값, R = 상저항, L = 상인덕턴스(동기), k = Kt = Ke = N_eff*Bg*l*r = sqrt(3/2)*p*psi_f. 전압 한계 U_max = Vdc/sqrt(2) (공간벡터 변조의 선형 구간). 마찰 b = 0. T0는 M0-10, M0-21에서만 쓰는 무부하 손실 토크.",
+  "ipm_variant": {"base": "VM-L", "psi_f_scale": 0.85, "Ld_H": 3.0e-5, "Lq_H": 9.0e-5, "I_amp_A": 300.0,
+                  "_note": "M0-17 전용. 표면 자석 VM-L과 같은 크기에 자석을 회전자 안에 넣었다고 본 가상 변형."},
+  "voice_coil": {"Kf_NperA": 20.0, "m_kg": 0.5, "R_ohm": 2.0, "L_H": 2.0e-3, "I_max_A": 10.0, "stroke_m": 0.010, "V_supply": 48.0},
+  "linear_motor": {"Kf_NperA": 100.0, "m_kg": 5.0, "R_ohm": 1.5, "L_H": 10.0e-3, "I_max_A": 20.0, "V_supply": 300.0},
+  "stepper": {"steps_per_rev": 200, "rotor_teeth": 50, "T_hold_Nm": 2.0, "I_rated_A": 4.0, "R_ohm": 0.6, "L_H": 3.0e-3,
+              "V_supply": 24.0, "J_rotor_kgm2": 5.0e-5, "J_load_kgm2": 1.0e-4, "b_Nms": 1.0e-4,
+              "_note": "M0-19 전용 2상 하이브리드 가상 스텝모터. 점성 마찰 b는 이 편에서만 둔다."}
+}

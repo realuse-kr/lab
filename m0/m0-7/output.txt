@@ -1,0 +1,13 @@
+VM-S: 최종 전류 100.0 A, tau_e 0.500 ms, 처음 기울기 0.20 A/µs, i(tau_e) 63.21 A, 95 % 시각 1.498 ms, Euler 최대 차이 0.371 A
+VM-L: 최종 전류 300.0 A, tau_e 0.600 ms, 처음 기울기 0.50 A/µs, i(tau_e) 189.64 A, 95 % 시각 1.797 ms, Euler 최대 차이 0.926 A
+VM-S {'R_ohm': 0.06, 'L_H': 3e-05, 'tau_e_s': 0.0005, 'I_final_A': 100.0, 'slope0_A_per_s': 200000.0, 't_632_s': 0.000499836, 't_95_s': 0.001497866, 't_99_s': 0.002302585, 't_95_over_tau': 2.995732274, 't_cross95_grid_s': 0.0015, 'linear_time_to_final_s': 0.0005, 'euler_max_abs_A': 0.370976108, 'euler_max_percent_of_final': 0.370976108, 'euler_max_at_s': 0.0005, 'euler_at_tau_A': 63.583031991, 'exact_at_tau_A': 63.212055883, 'euler_minus_exact_at_tau_A': 0.370976108, 'euler_always_above': True, 'zoh_max_abs_A': 0.0, 'ivp_max_abs_A': 2e-09, 'ivp_nfev': 782, 'Umax_V': 42.426406871, 'Umax_final_A': 707.106781187, 'I_peak_A': 200.0, 'Umax_time_to_I_peak_s': 0.00016623, 'Umax_slope0_A_per_s': 1414213.562373095, 'hot_155C': {'R_ohm': 0.091833, 'tau_e_s': 0.00032667995165136716, 'I_final_A': 65.33599033027343}}
+   {'t_over_tau': 1, 't_s': 0.0005, 'i_A': 63.212056, 'percent': 63.212056}
+   {'t_over_tau': 2, 't_s': 0.001, 'i_A': 86.466472, 'percent': 86.466472}
+   {'t_over_tau': 3, 't_s': 0.0015, 'i_A': 95.021293, 'percent': 95.021293}
+   {'t_over_tau': 5, 't_s': 0.0025, 'i_A': 99.326205, 'percent': 99.326205}
+VM-L {'R_ohm': 0.02, 'L_H': 1.2e-05, 'tau_e_s': 0.0006, 'I_final_A': 300.0, 'slope0_A_per_s': 500000.0, 't_632_s': 0.000599803, 't_95_s': 0.001797439, 't_99_s': 0.002763102, 't_95_over_tau': 2.995732274, 't_cross95_grid_s': 0.0018, 'linear_time_to_final_s': 0.0006, 'euler_max_abs_A': 0.926139125, 'euler_max_percent_of_final': 0.308713042, 'euler_max_at_s': 0.0006, 'euler_at_tau_A': 190.562306774, 'exact_at_tau_A': 189.636167649, 'euler_minus_exact_at_tau_A': 0.926139125, 'euler_always_above': True, 'zoh_max_abs_A': 0.0, 'ivp_max_abs_A': 6e-09, 'ivp_nfev': 740, 'Umax_V': 247.487373415, 'Umax_final_A': 12374.368670765, 'I_peak_A': 500.0, 'Umax_time_to_I_peak_s': 2.4747e-05, 'Umax_slope0_A_per_s': 20623947.784607634, 'hot_155C': {'R_ohm': 0.030611000000000003, 'tau_e_s': 0.00039201594198164054, 'I_final_A': 196.00797099082027}}
+   {'t_over_tau': 1, 't_s': 0.0006, 'i_A': 189.636168, 'percent': 63.212056}
+   {'t_over_tau': 2, 't_s': 0.0012, 'i_A': 259.399415, 'percent': 86.466472}
+   {'t_over_tau': 3, 't_s': 0.0018, 'i_A': 285.063879, 'percent': 95.021293}
+   {'t_over_tau': 5, 't_s': 0.003, 'i_A': 297.978616, 'percent': 99.326205}
+exercise {'50us': {'h_s': 5e-05, 'euler_max_abs_A': 1.9201001071442363, 'euler_at_tau_A': 65.13215599}, '5us': {'h_s': 5e-06, 'euler_max_abs_A': 0.18470998982126474, 'euler_at_tau_A': 63.39676587267703}}
