@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>벽돌 깨기</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: #f4f6f8;
+      color: #1d2733;
+      margin: 0;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    p.rule { margin: 0 0 16px; color: #4a5866; }
+    #board {
+      display: block;
+      width: 480px;
+      max-width: 100%;
+      height: auto;
+      background: #10202f;
+      border-radius: 8px;
+      touch-action: none;
+    }
+    .status { display: flex; gap: 16px; margin: 12px 0 0; color: #4a5866; font-weight: 600; }
+    #message { min-height: 1.6em; margin: 12px 0 6px; font-size: 1.05rem; font-weight: 600; }
+    #message.over { color: #c0392b; }
+    #message.win { color: #1e8449; }
+    button {
+      font-size: 1rem;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #4a5866;
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>벽돌 깨기</h1>
+    <p class="rule">← → 방향키나 마우스로 받침대를 움직여 공을 튕기세요. 스페이스바나 화면 클릭으로 공을 출발시켜요. 벽돌 하나에 10점, 목숨은 3개예요.</p>
+
+    <canvas id="board" width="480" height="320">벽돌 깨기 게임 화면입니다. 이 브라우저는 canvas를 지원하지 않아요.</canvas>
+
+    <div class="status">
+      <span id="score">점수: 0</span>
+      <span id="lives">목숨: 3</span>
+    </div>
+    <p id="message" aria-live="polite">스페이스바를 누르거나 화면을 클릭하면 시작해요.</p>
+
+    <button id="newGame" type="button">새 게임</button>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+    const scoreText = document.getElementById("score");
+    const livesText = document.getElementById("lives");
+    const message = document.getElementById("message");
+    const newGameBtn = document.getElementById("newGame");
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const BALL_R = 7;
+    const BALL_SPEED = 260;          // 초당 픽셀
+    const PADDLE_W = 80;
+    const PADDLE_H = 10;
+    const PADDLE_Y = H - 24;
+    const PADDLE_SPEED = 360;        // 초당 픽셀
+    const KEY_NUDGE = 12;            // 방향키 한 번 누를 때 최소 이동 픽셀
+    const ROWS = 3;
+    const COLS = 6;
+    const BRICK_W = 64;
+    const BRICK_H = 18;
+    const BRICK_GAP = 10;
+    const BRICK_TOP = 40;
+    const BRICK_LEFT = (W - (COLS * BRICK_W + (COLS - 1) * BRICK_GAP)) / 2;
+    const ROW_COLORS = ["#e74c3c", "#f39c12", "#27ae60"];
+
+    let paddleX = 0;
+    let ball = { x: 0, y: 0, vx: 0, vy: 0 };
+    let bricks = [];
+    let score = 0;
+    let lives = 3;
+    let state = "ready";             // ready | playing | over | win
+    let leftDown = false;
+    let rightDown = false;
+    let lastTime = 0;
+    let looping = false;             // 그리기 반복이 이미 돌고 있는지
+
+    function makeBricks() {
+      bricks = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          bricks.push({
+            x: BRICK_LEFT + c * (BRICK_W + BRICK_GAP),
+            y: BRICK_TOP + r * (BRICK_H + BRICK_GAP),
+            row: r,
+            alive: true
+          });
+        }
+      }
+    }
+
+    function placeBallOnPaddle() {
+      ball.x = paddleX + PADDLE_W / 2;
+      ball.y = PADDLE_Y - BALL_R - 1;
+      ball.vx = 0;
+      ball.vy = 0;
+    }
+
+    function updateStatus() {
+      scoreText.textContent = "점수: " + score;
+      livesText.textContent = "목숨: " + lives;
+    }
+
+    function newGame() {
+      score = 0;
+      lives = 3;
+      state = "ready";
+      paddleX = (W - PADDLE_W) / 2;
+      makeBricks();
+      placeBallOnPaddle();
+      updateStatus();
+      message.className = "";
+      message.textContent = "스페이스바를 누르거나 화면을 클릭하면 시작해요.";
+      draw();
+    }
+
+    function launch() {
+      if (state !== "ready") {
+        return;
+      }
+      // 위쪽으로, 좌우는 조금 무작위로 출발한다.
+      const angle = (-90 + (Math.random() * 60 - 30)) * Math.PI / 180;
+      ball.vx = Math.cos(angle) * BALL_SPEED;
+      ball.vy = Math.sin(angle) * BALL_SPEED;
+      state = "playing";
+      message.className = "";
+      message.textContent = "게임 중이에요.";
+      startLoop();
+    }
+
+    // 반복이 두 개 겹쳐 돌면 공이 두 배로 빨라지므로 하나만 돌게 한다.
+    function startLoop() {
+      if (looping) return;
+      looping = true;
+      lastTime = 0;
+      requestAnimationFrame(loop);
+    }
+
+    function clampPaddle() {
+      if (paddleX < 0) paddleX = 0;
+      if (paddleX > W - PADDLE_W) paddleX = W - PADDLE_W;
+    }
+
+    // 공(원)과 사각형이 겹치는지 본다.
+    function circleHitsRect(cx, cy, r, rx, ry, rw, rh) {
+      const nx = Math.max(rx, Math.min(cx, rx + rw));
+      const ny = Math.max(ry, Math.min(cy, ry + rh));
+      const dx = cx - nx;
+      const dy = cy - ny;
+      return dx * dx + dy * dy <= r * r;
+    }
+
+    function step(dt) {
+      // 받침대 이동 (키보드)
+      if (leftDown) paddleX -= PADDLE_SPEED * dt;
+      if (rightDown) paddleX += PADDLE_SPEED * dt;
+      clampPaddle();
+
+      if (state === "ready") {
+        placeBallOnPaddle();
+        return;
+      }
+      if (state !== "playing") {
+        return;
+      }
+
+      const prevX = ball.x;
+      const prevY = ball.y;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+
+      // 벽 반사
+      if (ball.x - BALL_R < 0) { ball.x = BALL_R; ball.vx = Math.abs(ball.vx); }
+      if (ball.x + BALL_R > W) { ball.x = W - BALL_R; ball.vx = -Math.abs(ball.vx); }
+      if (ball.y - BALL_R < 0) { ball.y = BALL_R; ball.vy = Math.abs(ball.vy); }
+
+      // 받침대 반사: 맞은 위치에 따라 튀는 각도를 바꾼다.
+      if (ball.vy > 0 && circleHitsRect(ball.x, ball.y, BALL_R, paddleX, PADDLE_Y, PADDLE_W, PADDLE_H)) {
+        const hit = (ball.x - (paddleX + PADDLE_W / 2)) / (PADDLE_W / 2);   // -1 ~ 1
+        const t = Math.max(-1, Math.min(1, hit));
+        const angle = (-90 + t * 60) * Math.PI / 180;
+        ball.vx = Math.cos(angle) * BALL_SPEED;
+        ball.vy = Math.sin(angle) * BALL_SPEED;
+        ball.y = PADDLE_Y - BALL_R - 1;
+      }
+
+      // 벽돌 충돌: 한 번에 하나만 깬다.
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        if (circleHitsRect(ball.x, ball.y, BALL_R, b.x, b.y, BRICK_W, BRICK_H)) {
+          b.alive = false;
+          score += 10;
+          updateStatus();
+          // 직전 위치가 벽돌의 위아래 바깥이었으면 세로로, 아니면 가로로 튕긴다.
+          if (prevY + BALL_R <= b.y || prevY - BALL_R >= b.y + BRICK_H) {
+            ball.vy = -ball.vy;
+          } else {
+            ball.vx = -ball.vx;
+          }
+          ball.x = prevX;
+          ball.y = prevY;
+          break;
+        }
+      }
+
+      if (bricks.every(function (b) { return !b.alive; })) {
+        state = "win";
+        message.className = "win";
+        message.textContent = "벽돌을 모두 깼어요! 점수 " + score + "점으로 이겼어요. 새 게임을 누르면 다시 시작해요.";
+        return;
+      }
+
+      // 바닥으로 떨어짐
+      if (ball.y - BALL_R > H) {
+        lives -= 1;
+        updateStatus();
+        if (lives <= 0) {
+          state = "over";
+          message.className = "over";
+          message.textContent = "게임 오버예요. 최종 점수는 " + score + "점이에요. 새 게임을 누르면 다시 시작해요.";
+        } else {
+          state = "ready";
+          placeBallOnPaddle();
+          message.className = "";
+          message.textContent = "공을 놓쳤어요. 남은 목숨 " + lives + "개. 스페이스바나 클릭으로 다시 출발해요.";
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        ctx.fillStyle = ROW_COLORS[b.row];
+        ctx.fillRect(b.x, b.y, BRICK_W, BRICK_H);
+      }
+
+      ctx.fillStyle = "#dfe6ee";
+      ctx.fillRect(paddleX, PADDLE_Y, PADDLE_W, PADDLE_H);
+
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+
+      if (state === "over" || state === "win") {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 28px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(state === "win" ? "승리!" : "게임 오버", W / 2, H / 2);
+        ctx.font = "16px system-ui, sans-serif";
+        ctx.fillText("점수 " + score + "점", W / 2, H / 2 + 28);
+      }
+    }
+
+    function loop(time) {
+      if (!lastTime) lastTime = time;
+      // 탭을 오래 비웠다 돌아와도 공이 순간이동하지 않게 한 프레임 시간을 제한한다.
+      const dt = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
+
+      // 빠른 공이 벽돌을 뚫고 지나가지 않게 작은 단계로 나눠 계산한다.
+      const parts = 4;
+      for (let i = 0; i < parts; i++) {
+        step(dt / parts);
+      }
+      draw();
+
+      if (state === "playing" || state === "ready") {
+        requestAnimationFrame(loop);
+      } else {
+        looping = false;
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      // 키를 짧게 톡 눌렀다 떼도 받침대가 움직이도록, 처음 누를 때 한 번 조금 옮긴다.
+      // 누르고 있는 동안은 leftDown/rightDown으로 계속 움직인다.
+      if (e.key === "ArrowLeft") {
+        if (!e.repeat) { paddleX -= KEY_NUDGE; clampPaddle(); }
+        leftDown = true; e.preventDefault();
+      }
+      if (e.key === "ArrowRight") {
+        if (!e.repeat) { paddleX += KEY_NUDGE; clampPaddle(); }
+        rightDown = true; e.preventDefault();
+      }
+      if (e.key === " ") { e.preventDefault(); launch(); }
+    });
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "ArrowLeft") leftDown = false;
+      if (e.key === "ArrowRight") rightDown = false;
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (W / rect.width);
+      paddleX = x - PADDLE_W / 2;
+      clampPaddle();
+      if (state === "ready") {
+        placeBallOnPaddle();
+        draw();
+      }
+    });
+    canvas.addEventListener("click", launch);
+    newGameBtn.addEventListener("click", function () {
+      newGame();
+      startLoop();
+    });
+
+    newGame();
+    startLoop();
+  </script>
+</body>
+</html>
