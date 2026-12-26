@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>숫자 맞히기 (1~100)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: #f4f6f8;
+      color: #1d2733;
+      margin: 0;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    p.rule { margin: 0 0 20px; color: #4a5866; }
+    form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    label { width: 100%; font-weight: 600; }
+    input {
+      flex: 1;
+      font-size: 1.1rem;
+      padding: 8px 10px;
+      border: 1px solid #b8c2cc;
+      border-radius: 8px;
+    }
+    button {
+      font-size: 1rem;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #2f6fde;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button:disabled { background: #9db6e6; cursor: default; }
+    #newGame { background: #4a5866; margin-top: 16px; }
+    #message { min-height: 1.6em; margin: 18px 0 6px; font-size: 1.1rem; font-weight: 600; }
+    #message.error { color: #c0392b; }
+    #message.hint { color: #1d2733; }
+    #message.win { color: #1e8449; }
+    #tries { margin: 0; color: #4a5866; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>숫자 맞히기</h1>
+    <p class="rule">컴퓨터가 1부터 100 사이의 정수 하나를 골랐어요. 숫자를 넣고 Enter를 누르거나 확인 버튼을 누르세요.</p>
+
+    <form id="guessForm" novalidate>
+      <label for="guessInput">내가 생각한 숫자 (1~100)</label>
+      <input id="guessInput" type="text" inputmode="numeric" autocomplete="off" autofocus>
+      <button id="submitBtn" type="submit">확인</button>
+    </form>
+
+    <p id="message" class="hint" aria-live="polite">첫 숫자를 넣어 보세요.</p>
+    <p id="tries">시도 횟수: 0번</p>
+
+    <button id="newGame" type="button">새 게임</button>
+  </main>
+
+  <script>
+    const MIN = 1;
+    const MAX = 100;
+
+    const form = document.getElementById("guessForm");
+    const input = document.getElementById("guessInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+    const triesText = document.getElementById("tries");
+    const newGameBtn = document.getElementById("newGame");
+
+    let answer = 0;
+    let tries = 0;
+    let finished = false;
+
+    function pickAnswer() {
+      return Math.floor(Math.random() * (MAX - MIN + 1)) + MIN;
+    }
+
+    function show(text, kind) {
+      message.textContent = text;
+      message.className = kind;
+    }
+
+    function startGame() {
+      answer = pickAnswer();
+      tries = 0;
+      finished = false;
+      input.value = "";
+      input.disabled = false;
+      submitBtn.disabled = false;
+      triesText.textContent = "시도 횟수: 0번";
+      show("새 게임을 시작했어요. 1부터 100 사이의 숫자를 넣어 보세요.", "hint");
+      input.focus();
+    }
+
+    // 빈값, 숫자가 아닌 값, 소수, 범위 밖 값을 걸러 낸다.
+    // 통과하면 정수를, 아니면 안내 문장을 돌려준다.
+    function checkInput(raw) {
+      const text = raw.trim();
+      if (text === "") {
+        return { ok: false, reason: "숫자를 입력해 주세요." };
+      }
+      if (!/^-?\d+(\.\d+)?$/.test(text)) {
+        return { ok: false, reason: "숫자만 입력할 수 있어요." };
+      }
+      const value = Number(text);
+      if (!Number.isInteger(value)) {
+        return { ok: false, reason: "소수가 아닌 정수를 입력해 주세요." };
+      }
+      if (value < MIN || value > MAX) {
+        return { ok: false, reason: "1부터 100 사이의 숫자만 받을 수 있어요." };
+      }
+      return { ok: true, value: value };
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (finished) {
+        return;
+      }
+
+      const result = checkInput(input.value);
+      if (!result.ok) {
+        show(result.reason + " (시도 횟수에 넣지 않았어요)", "error");
+        input.select();
+        return;
+      }
+
+      tries += 1;
+      triesText.textContent = "시도 횟수: " + tries + "번";
+
+      if (result.value < answer) {
+        show(result.value + "보다 더 큰 수예요.", "hint");
+      } else if (result.value > answer) {
+        show(result.value + "보다 더 작은 수예요.", "hint");
+      } else {
+        finished = true;
+        input.disabled = true;
+        submitBtn.disabled = true;
+        show("정답이에요! 정답은 " + answer + "이고, " + tries + "번 만에 맞혔어요.", "win");
+        newGameBtn.focus();
+        return;
+      }
+      input.select();
+    });
+
+    newGameBtn.addEventListener("click", startGame);
+
+    startGame();
+  </script>
+</body>
+</html>
